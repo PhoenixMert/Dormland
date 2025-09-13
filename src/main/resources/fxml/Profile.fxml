@@ -1,0 +1,928 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.geometry.*?>
+<?import java.net.*?>
+
+<ScrollPane fx:id="profileScroll" styleClass="profile-scroll" fitToWidth="true" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.dormland.controller.ProfileController">
+    <!-- Removed stylesheet reference to avoid loading issues -->
+    
+    <VBox styleClass="profile-container" spacing="0">
+        <!-- Profile Header with User Image and Bio -->
+        <StackPane styleClass="profile-header">
+            <Rectangle width="2000" height="200" styleClass="header-bg">
+                <StackPane.margin>
+                    <Insets />
+                </StackPane.margin>
+            </Rectangle>
+            
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <padding>
+                    <Insets left="30" right="30" top="20" bottom="20" />
+                </padding>
+                
+                <!-- Profile Avatar -->
+                <StackPane styleClass="avatar-container">
+                    <Circle fx:id="avatarCircle" radius="50" fill="white" />
+                    <ImageView fx:id="profileImageView" fitHeight="96" fitWidth="96" preserveRatio="true" />
+                    <Button fx:id="editProfilePhotoBtn" text="✏️" styleClass="edit-photo-btn" />
+                </StackPane>
+                
+                <!-- User Info -->
+                <VBox alignment="CENTER_LEFT" spacing="10" HBox.hgrow="ALWAYS">
+                    <Label fx:id="nameLabel" text="John Doe" styleClass="profile-name" />
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label fx:id="roomLabel" text="Room 101" style="-fx-text-fill: white;" />
+                        <Label text="•" style="-fx-text-fill: white;" />
+                        <Label fx:id="buildingLabel" text="Building A" style="-fx-text-fill: white;" />
+                    </HBox>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <TextArea fx:id="bioTextArea" wrapText="true" prefHeight="60" prefWidth="500" 
+                                  promptText="Write something about yourself..." styleClass="bio-textarea" />
+                        <Button fx:id="editBioBtn" text="✏️" styleClass="edit-bio-btn" />
+                    </HBox>
+                </VBox>
+                
+                <!-- Dark Mode Toggle -->
+                <ToggleButton fx:id="darkModeToggle" text="🌙" styleClass="dark-mode-toggle">
+                    <tooltip>
+                        <Tooltip text="Toggle Dark Mode" />
+                    </tooltip>
+                </ToggleButton>
+            </HBox>
+        </StackPane>
+        
+        <!-- Main Content with Tabs -->
+        <TabPane fx:id="mainTabPane" styleClass="profile-tabs">
+            <Tab text="Personal Information" closable="false">
+                <VBox spacing="20" style="-fx-padding: 20;">
+                    <!-- Subtabs for Personal Information -->
+                    <TabPane fx:id="personalInfoTabPane" styleClass="personal-info-subtabs">
+                        <!-- All tab contains all personal information -->
+                        <Tab text="All" closable="false">
+                            <ScrollPane fitToWidth="true">
+                                <VBox spacing="15" style="-fx-padding: 20;">
+                                    <Label text="Personal Information" styleClass="section-header" />
+                                    
+                                    <!-- Name and Surname -->
+                                    <HBox styleClass="info-section" alignment="CENTER_LEFT">
+                                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                            <Label text="Name and Surname" styleClass="field-label" />
+                                            <Label fx:id="fullNameLabelAll" text="Not set" />
+                                        </VBox>
+                                        <Button fx:id="editNameBtn" text="✏️" styleClass="edit-info-btn" />
+                                    </HBox>
+                                    
+                                    <!-- Email -->
+                                    <HBox styleClass="info-section" alignment="CENTER_LEFT">
+                                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                            <Label text="Email" styleClass="field-label" />
+                                            <Label fx:id="emailLabelAll" text="Not set" />
+                                        </VBox>
+                                        <Button fx:id="editEmailBtn" text="✏️" styleClass="edit-info-btn" />
+                                    </HBox>
+                                    
+                                    <!-- Student ID -->
+                                    <HBox styleClass="info-section" alignment="CENTER_LEFT">
+                                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                            <Label text="Student ID" styleClass="field-label" />
+                                            <Label fx:id="studentIdLabelAll" text="Not set" />
+                                        </VBox>
+                                        <Button fx:id="editStudentIdBtn" text="✏️" styleClass="edit-info-btn" />
+                                    </HBox>
+                                    
+                                    <!-- Date of Birth -->
+                                    <HBox styleClass="info-section" alignment="CENTER_LEFT">
+                                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                            <Label text="Date of Birth" styleClass="field-label" />
+                                            <Label fx:id="dobLabelAll" text="Not set" />
+                                        </VBox>
+                                        <Button fx:id="editDobBtn" text="✏️" styleClass="edit-info-btn" />
+                                    </HBox>
+                                    
+                                    <!-- Department -->
+                                    <HBox styleClass="info-section" alignment="CENTER_LEFT">
+                                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                            <Label text="Department" styleClass="field-label" />
+                                            <Label fx:id="departmentLabelAll" text="Not set" />
+                                        </VBox>
+                                        <Button fx:id="editDepartmentBtn" text="✏️" styleClass="edit-info-btn" />
+                                    </HBox>
+                                    
+                                    <!-- Phone Number -->
+                                    <HBox styleClass="info-section" alignment="CENTER_LEFT">
+                                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                            <Label text="Phone Number" styleClass="field-label" />
+                                            <Label fx:id="phoneLabelAll" text="Not set" />
+                                        </VBox>
+                                        <Button fx:id="editPhoneBtn" text="✏️" styleClass="edit-info-btn" />
+                                    </HBox>
+                                    
+                                    <!-- Room -->
+                                    <HBox styleClass="info-section" alignment="CENTER_LEFT">
+                                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                            <Label text="Room" styleClass="field-label" />
+                                            <Label fx:id="roomLabelAll" text="Not set" />
+                                        </VBox>
+                                        <Button fx:id="editRoomBtn" text="✏️" styleClass="edit-info-btn" />
+                                    </HBox>
+                                    
+                                    <!-- Building -->
+                                    <HBox styleClass="info-section" alignment="CENTER_LEFT">
+                                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                            <Label text="Building" styleClass="field-label" />
+                                            <Label fx:id="buildingLabelAll" text="Not set" />
+                                        </VBox>
+                                        <Button fx:id="editBuildingBtn" text="✏️" styleClass="edit-info-btn" />
+                                    </HBox>
+                                    
+                                    <!-- Edit All Button -->
+                                    <HBox alignment="CENTER">
+                                        <Button fx:id="editAllInfoBtn" text="Edit All Information" styleClass="edit-all-btn" />
+                                    </HBox>
+                                </VBox>
+                            </ScrollPane>
+                        </Tab>
+                        
+                        <!-- Name and Surname tab -->
+                        <Tab text="Name and Surname" closable="false">
+                            <VBox spacing="15" style="-fx-padding: 20;">
+                                <Label text="Name and Surname Information" styleClass="section-header" />
+                                
+                                <VBox spacing="10">
+                                    <Label text="Current Name:" styleClass="field-label" />
+                                    <Label fx:id="currentNameLabel" text="Not set" />
+                                    
+                                    <Label text="First Name:" styleClass="field-label" />
+                                    <TextField fx:id="firstNameField" promptText="Enter your first name" />
+                                    
+                                    <Label text="Last Name:" styleClass="field-label" />
+                                    <TextField fx:id="lastNameField" promptText="Enter your last name" />
+                                    
+                                    <Label text="Preferred Name (Optional):" styleClass="field-label" />
+                                    <TextField fx:id="preferredNameField" promptText="Enter your preferred name if different" />
+                                </VBox>
+                                
+                                <!-- Action Buttons -->
+                                <HBox styleClass="action-buttons" alignment="CENTER_RIGHT">
+                                    <Button fx:id="saveNameBtn" text="Save" styleClass="button-primary" />
+                                    <Button fx:id="cancelNameBtn" text="Cancel" styleClass="button-secondary" />
+                                </HBox>
+                            </VBox>
+                        </Tab>
+                        
+                        <!-- Email tab -->
+                        <Tab text="Email" closable="false">
+                            <VBox spacing="15" style="-fx-padding: 20;">
+                                <Label text="Email Information" styleClass="section-header" />
+                                
+                                <VBox spacing="10">
+                                    <Label text="Current Email:" styleClass="field-label" />
+                                    <Label fx:id="currentEmailLabel" text="Not set" />
+                                    
+                                    <Label text="Primary Email:" styleClass="field-label" />
+                                    <TextField fx:id="primaryEmailField" promptText="Enter your primary email" />
+                                    
+                                    <Label text="School Email:" styleClass="field-label" />
+                                    <TextField fx:id="schoolEmailField" promptText="Enter your school email" />
+                                    
+                                    <CheckBox fx:id="primaryContactCheckbox" text="Use as primary contact email" selected="true" />
+                                </VBox>
+                                
+                                <!-- Action Buttons -->
+                                <HBox styleClass="action-buttons" alignment="CENTER_RIGHT">
+                                    <Button fx:id="saveEmailBtn" text="Save" styleClass="button-primary" />
+                                    <Button fx:id="cancelEmailBtn" text="Cancel" styleClass="button-secondary" />
+                                </HBox>
+                            </VBox>
+                        </Tab>
+                        
+                        <!-- Student ID tab -->
+                        <Tab text="Student ID" closable="false">
+                            <VBox spacing="15" style="-fx-padding: 20;">
+                                <Label text="Student ID Information" styleClass="section-header" />
+                                
+                                <VBox spacing="10">
+                                    <Label text="Current Student ID:" styleClass="field-label" />
+                                    <Label fx:id="currentStudentIdLabel" text="Not set" />
+                                    
+                                    <Label text="Student ID Number:" styleClass="field-label" />
+                                    <TextField fx:id="studentIdField" promptText="Enter your student ID number" />
+                                    
+                                    <Label text="ID Card Issue Date:" styleClass="field-label" />
+                                    <DatePicker fx:id="idIssueDatePicker" promptText="Select issue date" />
+                                </VBox>
+                                
+                                <!-- Action Buttons -->
+                                <HBox styleClass="action-buttons" alignment="CENTER_RIGHT">
+                                    <Button fx:id="saveStudentIdBtn" text="Save" styleClass="button-primary" />
+                                    <Button fx:id="cancelStudentIdBtn" text="Cancel" styleClass="button-secondary" />
+                                </HBox>
+                            </VBox>
+                        </Tab>
+                        
+                        <!-- Date of Birth tab -->
+                        <Tab text="Date of Birth" closable="false">
+                            <VBox spacing="15" style="-fx-padding: 20;">
+                                <Label text="Date of Birth Information" styleClass="section-header" />
+                                
+                                <VBox spacing="10">
+                                    <Label text="Current Date of Birth:" styleClass="field-label" />
+                                    <Label fx:id="currentDobLabel" text="Not set" />
+                                    
+                                    <Label text="Date of Birth:" styleClass="field-label" />
+                                    <DatePicker fx:id="dobPicker" promptText="Select your date of birth" />
+                                    
+                                    <Label text="Age:" styleClass="field-label" />
+                                    <Label fx:id="ageLabel" text="Age will be calculated automatically" />
+                                </VBox>
+                                
+                                <!-- Action Buttons -->
+                                <HBox styleClass="action-buttons" alignment="CENTER_RIGHT">
+                                    <Button fx:id="saveDobBtn" text="Save" styleClass="button-primary" />
+                                    <Button fx:id="cancelDobBtn" text="Cancel" styleClass="button-secondary" />
+                                </HBox>
+                            </VBox>
+                        </Tab>
+                        
+                        <!-- Department tab -->
+                        <Tab text="Department" closable="false">
+                            <VBox spacing="15" style="-fx-padding: 20;">
+                                <Label text="Department Information" styleClass="section-header" />
+                                
+                                <VBox spacing="10">
+                                    <Label text="Current Department:" styleClass="field-label" />
+                                    <Label fx:id="currentDepartmentLabel" text="Not set" />
+                                    
+                                    <Label text="School/College:" styleClass="field-label" />
+                                    <ComboBox fx:id="schoolComboBox" promptText="Select your school or college" prefWidth="300" />
+                                    
+                                    <Label text="Department:" styleClass="field-label" />
+                                    <ComboBox fx:id="departmentComboBox" promptText="Select your department" prefWidth="300" />
+                                    
+                                    <Label text="Major:" styleClass="field-label" />
+                                    <TextField fx:id="majorField" promptText="Enter your major" />
+                                    
+                                    <Label text="Minor (Optional):" styleClass="field-label" />
+                                    <TextField fx:id="minorField" promptText="Enter your minor" />
+                                    
+                                    <Label text="Expected Graduation:" styleClass="field-label" />
+                                    <ComboBox fx:id="gradYearComboBox" promptText="Select expected graduation year" prefWidth="300" />
+                                </VBox>
+                                
+                                <!-- Action Buttons -->
+                                <HBox styleClass="action-buttons" alignment="CENTER_RIGHT">
+                                    <Button fx:id="saveDepartmentBtn" text="Save" styleClass="button-primary" />
+                                    <Button fx:id="cancelDepartmentBtn" text="Cancel" styleClass="button-secondary" />
+                                </HBox>
+                            </VBox>
+                        </Tab>
+                        
+                        <!-- Phone Number tab -->
+                        <Tab text="Phone Number" closable="false">
+                            <VBox spacing="15" style="-fx-padding: 20;">
+                                <Label text="Phone Number Information" styleClass="section-header" />
+                                
+                                <VBox spacing="10">
+                                    <Label text="Current Phone Number:" styleClass="field-label" />
+                                    <Label fx:id="currentPhoneLabel" text="Not set" />
+                                    
+                                    <Label text="Mobile Phone:" styleClass="field-label" />
+                                    <TextField fx:id="mobilePhoneField" promptText="Enter your mobile phone number" />
+                                    
+                                    <Label text="Home Phone (Optional):" styleClass="field-label" />
+                                    <TextField fx:id="homePhoneField" promptText="Enter your home phone number" />
+                                    
+                                    <Label text="Emergency Contact:" styleClass="field-label" />
+                                    <TextField fx:id="emergencyContactField" promptText="Enter emergency contact name" />
+                                    
+                                    <Label text="Emergency Contact Phone:" styleClass="field-label" />
+                                    <TextField fx:id="emergencyPhoneField" promptText="Enter emergency contact phone" />
+                                </VBox>
+                                
+                                <!-- Action Buttons -->
+                                <HBox styleClass="action-buttons" alignment="CENTER_RIGHT">
+                                    <Button fx:id="savePhoneBtn" text="Save" styleClass="button-primary" />
+                                    <Button fx:id="cancelPhoneBtn" text="Cancel" styleClass="button-secondary" />
+                                </HBox>
+                            </VBox>
+                        </Tab>
+                        
+                        <!-- Room tab -->
+                        <Tab text="Room" closable="false">
+                            <VBox spacing="15" style="-fx-padding: 20;">
+                                <Label text="Room Information" styleClass="section-header" />
+                                
+                                <VBox spacing="10">
+                                    <Label text="Current Room:" styleClass="field-label" />
+                                    <Label fx:id="currentRoomLabel" text="Not set" />
+                                    
+                                    <Label text="Room Number:" styleClass="field-label" />
+                                    <TextField fx:id="roomNumberField" promptText="Enter your room number" />
+                                    
+                                    <!-- Removed: Room Type, Room Capacity, Floor, Wing Hall Section -->
+                                </VBox>
+                                
+                                <!-- Action Buttons -->
+                                <HBox styleClass="action-buttons" alignment="CENTER_RIGHT">
+                                    <Button fx:id="saveRoomBtn" text="Save" styleClass="button-primary" />
+                                    <Button fx:id="cancelRoomBtn" text="Cancel" styleClass="button-secondary" />
+                                </HBox>
+                            </VBox>
+                        </Tab>
+                        
+                        <!-- Building tab -->
+                        <Tab text="Building" closable="false">
+                            <VBox spacing="15" style="-fx-padding: 20;">
+                                <Label text="Building Information" styleClass="section-header" />
+                                
+                                <VBox spacing="10">
+                                    <Label text="Current Building:" styleClass="field-label" />
+                                    <Label fx:id="currentBuildingLabel" text="Not set" />
+                                    
+                                    <!-- Removed: Building Name, Building Address, Building Type -->
+                                    
+                                    <Label text="Building Amenities:" styleClass="field-label" />
+                                    <VBox spacing="5">
+                                        <CheckBox fx:id="elevatorCheckBox" text="Elevator" />
+                                        <CheckBox fx:id="studyLoungeCheckBox" text="Study Lounge" />
+                                        <CheckBox fx:id="kitchenAccessCheckBox" text="Kitchen Access" />
+                                        <CheckBox fx:id="laundryFacilityCheckBox" text="Laundry Facility" />
+                                        <CheckBox fx:id="gymAccessCheckBox" text="Gym Access" />
+                                    </VBox>
+                                </VBox>
+                                
+                                <!-- Action Buttons -->
+                                <HBox styleClass="action-buttons" alignment="CENTER_RIGHT">
+                                    <Button fx:id="saveBuildingBtn" text="Save" styleClass="button-primary" />
+                                    <Button fx:id="cancelBuildingBtn" text="Cancel" styleClass="button-secondary" />
+                                </HBox>
+                            </VBox>
+                        </Tab>
+                    </TabPane>
+                </VBox>
+            </Tab>
+            
+            <Tab text="Preferences" closable="false">
+                <VBox spacing="20" style="-fx-padding: 20;">
+                    <!-- Subtabs for Preferences -->
+                    <TabPane fx:id="preferencesTabPane" styleClass="preferences-subtabs">
+                        <!-- All tab contains all preferences -->
+                        <Tab text="All" closable="false">
+                            <ScrollPane fitToWidth="true">
+                                <VBox spacing="15" style="-fx-padding: 20;">
+                                    <Label text="Lifestyle Preferences" styleClass="section-header" />
+                                    
+                                    <!-- Study Habits -->
+                                    <HBox styleClass="preference-section" alignment="CENTER_LEFT">
+                                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                            <Label text="Study Habits" styleClass="field-label" />
+                                            <Label fx:id="studyHabitsLabelAll" text="Not set" />
+                                        </VBox>
+                                        <Button fx:id="editStudyHabitsBtn" text="✏️" styleClass="edit-pref-btn" />
+                                    </HBox>
+                                    
+                                    <!-- Sleep Schedule -->
+                                    <HBox styleClass="preference-section" alignment="CENTER_LEFT">
+                                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                            <Label text="Sleep Schedule" styleClass="field-label" />
+                                            <Label fx:id="sleepScheduleLabelAll" text="Not set" />
+                                        </VBox>
+                                        <Button fx:id="editSleepScheduleBtn" text="✏️" styleClass="edit-pref-btn" />
+                                    </HBox>
+                                    
+                                    <!-- Social Preference -->
+                                    <HBox styleClass="preference-section" alignment="CENTER_LEFT">
+                                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                            <Label text="Social Preference" styleClass="field-label" />
+                                            <Label fx:id="socialPrefLabelAll" text="Not set" />
+                                        </VBox>
+                                        <Button fx:id="editSocialPrefBtn" text="✏️" styleClass="edit-pref-btn" />
+                                    </HBox>
+                                    
+                                    <!-- Cleanliness Level -->
+                                    <HBox styleClass="preference-section" alignment="CENTER_LEFT">
+                                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                            <Label text="Cleanliness Level" styleClass="field-label" />
+                                            <Label fx:id="cleanlinessLabelAll" text="Not set" />
+                                        </VBox>
+                                        <Button fx:id="editCleanlinessBtn" text="✏️" styleClass="edit-pref-btn" />
+                                    </HBox>
+                                    
+                                    <!-- Hobbies -->
+                                    <HBox styleClass="preference-section" alignment="CENTER_LEFT">
+                                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                            <Label text="Hobbies" styleClass="field-label" />
+                                            <Label fx:id="hobbiesLabelAll" text="Not set" />
+                                        </VBox>
+                                        <Button fx:id="editHobbiesBtn" text="✏️" styleClass="edit-pref-btn" />
+                                    </HBox>
+                                    
+                                    <!-- Smoking -->
+                                    <HBox styleClass="preference-section" alignment="CENTER_LEFT">
+                                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                            <Label text="Smoking" styleClass="field-label" />
+                                            <Label fx:id="smokingLabelAll" text="Not set" />
+                                        </VBox>
+                                        <Button fx:id="editSmokingBtn" text="✏️" styleClass="edit-pref-btn" />
+                                    </HBox>
+                                    
+                                    <!-- Alcohol -->
+                                    <HBox styleClass="preference-section" alignment="CENTER_LEFT">
+                                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                            <Label text="Alcohol" styleClass="field-label" />
+                                            <Label fx:id="alcoholLabelAll" text="Not set" />
+                                        </VBox>
+                                        <Button fx:id="editAlcoholBtn" text="✏️" styleClass="edit-pref-btn" />
+                                    </HBox>
+                                    
+                                    <!-- Music -->
+                                    <HBox styleClass="preference-section" alignment="CENTER_LEFT">
+                                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                            <Label text="Music" styleClass="field-label" />
+                                            <Label fx:id="musicLabelAll" text="Not set" />
+                                        </VBox>
+                                        <Button fx:id="editMusicBtn" text="✏️" styleClass="edit-pref-btn" />
+                                    </HBox>
+                                    
+                                    <!-- Guest -->
+                                    <HBox styleClass="preference-section" alignment="CENTER_LEFT">
+                                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                            <Label text="Guest" styleClass="field-label" />
+                                            <Label fx:id="guestLabelAll" text="Not set" />
+                                        </VBox>
+                                        <Button fx:id="editGuestBtn" text="✏️" styleClass="edit-pref-btn" />
+                                    </HBox>
+                                    
+                                    <!-- Temperature -->
+                                    <HBox styleClass="preference-section" alignment="CENTER_LEFT">
+                                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                            <Label text="Temperature" styleClass="field-label" />
+                                            <Label fx:id="temperatureLabelAll" text="Not set" />
+                                        </VBox>
+                                        <Button fx:id="editTemperatureBtn" text="✏️" styleClass="edit-pref-btn" />
+                                    </HBox>
+                                    
+                                    <!-- Room Type -->
+                                    <HBox styleClass="preference-section" alignment="CENTER_LEFT">
+                                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                            <Label text="Room Type" styleClass="field-label" />
+                                            <Label fx:id="roomTypeLabelAll" text="Not set" />
+                                        </VBox>
+                                        <Button fx:id="editRoomTypeBtn" text="✏️" styleClass="edit-pref-btn" />
+                                    </HBox>
+                                    
+                                    <!-- Floor Preference -->
+                                    <HBox styleClass="preference-section" alignment="CENTER_LEFT">
+                                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                            <Label text="Floor Preference" styleClass="field-label" />
+                                            <Label fx:id="floorPrefLabelAll" text="Not set" />
+                                        </VBox>
+                                        <Button fx:id="editFloorPrefBtn" text="✏️" styleClass="edit-pref-btn" />
+                                    </HBox>
+                                    
+                                    <!-- Edit All Button -->
+                                    <HBox alignment="CENTER">
+                                        <Button fx:id="editAllPreferencesBtn" text="Edit All Preferences" styleClass="edit-all-btn" />
+                                    </HBox>
+                                </VBox>
+                            </ScrollPane>
+                        </Tab>
+                        
+                        <!-- Study Habits tab -->
+                        <Tab text="Study Habits" closable="false">
+                            <VBox spacing="15" style="-fx-padding: 20;">
+                                <Label text="Study Habits Preference" styleClass="section-header" />
+                                
+                                <VBox spacing="10">
+                                    <Label text="Current Study Habits:" styleClass="field-label" />
+                                    <Label fx:id="studyHabitsDetailLabel" text="Not set" />
+                                    
+                                    <Label text="Select Your Study Habits:" styleClass="field-label" />
+                                    <VBox spacing="5">
+                                        <RadioButton fx:id="earlyMorningRadio" text="Early Morning Studier" />
+                                        <RadioButton fx:id="lateNightRadio" text="Late Night Studier" />
+                                        <RadioButton fx:id="weekendStudierRadio" text="Weekend Studier" />
+                                        <RadioButton fx:id="regularStudierRadio" text="Regular Daily Studier" />
+                                    </VBox>
+                                    
+                                    <Label text="Study Environment:" styleClass="field-label" />
+                                    <VBox spacing="5">
+                                        <CheckBox fx:id="quietCheckbox" text="Need Quiet Environment" />
+                                        <CheckBox fx:id="musicCheckbox" text="Study with Music" />
+                                        <CheckBox fx:id="groupCheckbox" text="Prefer Group Study" />
+                                    </VBox>
+                                </VBox>
+                                
+                                <!-- Action Buttons -->
+                                <HBox styleClass="action-buttons" alignment="CENTER_RIGHT">
+                                    <Button fx:id="saveStudyHabitsBtn" text="Save" styleClass="button-primary" />
+                                    <Button fx:id="cancelStudyHabitsBtn" text="Cancel" styleClass="button-secondary" />
+                                </HBox>
+                            </VBox>
+                        </Tab>
+                        
+                        <!-- Sleep Schedule tab -->
+                        <Tab text="Sleep Schedule" closable="false">
+                            <VBox spacing="15" style="-fx-padding: 20;">
+                                <Label text="Sleep Schedule Preference" styleClass="section-header" />
+                                
+                                <VBox spacing="10">
+                                    <Label text="Current Sleep Schedule:" styleClass="field-label" />
+                                    <Label fx:id="sleepScheduleDetailLabel" text="Not set" />
+                                    
+                                    <Label text="Select Your Sleep Pattern:" styleClass="field-label" />
+                                    <VBox spacing="5">
+                                        <RadioButton fx:id="earlySleeperRadio" text="Early Sleeper (Before 10 PM)" />
+                                        <RadioButton fx:id="midSleeperRadio" text="Average Sleeper (10 PM - 12 AM)" />
+                                        <RadioButton fx:id="lateSleeperRadio" text="Night Owl (After 12 AM)" />
+                                        <RadioButton fx:id="irregularSleeperRadio" text="Irregular Sleep Schedule" />
+                                    </VBox>
+                                    
+                                    <Label text="Additional Information:" styleClass="field-label" />
+                                    <TextArea fx:id="sleepNotesArea" promptText="Any additional details about your sleep habits..." wrapText="true" prefHeight="80" />
+                                </VBox>
+                                
+                                <!-- Action Buttons -->
+                                <HBox styleClass="action-buttons" alignment="CENTER_RIGHT">
+                                    <Button fx:id="saveSleepBtn" text="Save" styleClass="button-primary" />
+                                    <Button fx:id="cancelSleepBtn" text="Cancel" styleClass="button-secondary" />
+                                </HBox>
+                            </VBox>
+                        </Tab>
+                        
+                        <!-- Social Preference tab -->
+                        <Tab text="Social Preference" closable="false">
+                            <VBox spacing="15" style="-fx-padding: 20;">
+                                <Label text="Social Preference" styleClass="section-header" />
+                                
+                                <VBox spacing="10">
+                                    <Label text="Current Social Preference:" styleClass="field-label" />
+                                    <Label fx:id="socialPrefDetailLabel" text="Not set" />
+                                    
+                                    <Label text="Select Your Social Style:" styleClass="field-label" />
+                                    <VBox spacing="5">
+                                        <RadioButton fx:id="veryOutgoingRadio" text="Very Outgoing (Love socializing)" />
+                                        <RadioButton fx:id="moderatelyOutgoingRadio" text="Moderately Social" />
+                                        <RadioButton fx:id="reservedRadio" text="Reserved (Need alone time)" />
+                                        <RadioButton fx:id="introvertRadio" text="Very Private (Prefer solitude)" />
+                                    </VBox>
+                                    
+                                    <Label text="Social Activities Preference:" styleClass="field-label" />
+                                    <VBox spacing="5">
+                                        <CheckBox fx:id="partyCheckbox" text="Enjoy Parties" />
+                                        <CheckBox fx:id="smallGatheringCheckbox" text="Prefer Small Gatherings" />
+                                        <CheckBox fx:id="quietActivitiesCheckbox" text="Prefer Quiet Activities" />
+                                    </VBox>
+                                </VBox>
+                                
+                                <!-- Action Buttons -->
+                                <HBox styleClass="action-buttons" alignment="CENTER_RIGHT">
+                                    <Button fx:id="saveSocialBtn" text="Save" styleClass="button-primary" />
+                                    <Button fx:id="cancelSocialBtn" text="Cancel" styleClass="button-secondary" />
+                                </HBox>
+                            </VBox>
+                        </Tab>
+                        
+                        <!-- Cleanliness tab -->
+                        <Tab text="Cleanliness" closable="false">
+                            <VBox spacing="15" style="-fx-padding: 20;">
+                                <Label text="Cleanliness Preference" styleClass="section-header" />
+                                
+                                <VBox spacing="10">
+                                    <Label text="Current Cleanliness Level:" styleClass="field-label" />
+                                    <Label fx:id="cleanlinessDetailLabel" text="Not set" />
+                                    
+                                    <Label text="Select Your Cleanliness Level:" styleClass="field-label" />
+                                    <VBox spacing="5">
+                                        <RadioButton fx:id="veryNeatRadio" text="Very Neat (Everything organized)" />
+                                        <RadioButton fx:id="neatRadio" text="Neat (Generally tidy)" />
+                                        <RadioButton fx:id="averageCleanRadio" text="Average (Clean when necessary)" />
+                                        <RadioButton fx:id="relaxedCleanRadio" text="Relaxed (Some clutter is fine)" />
+                                        <RadioButton fx:id="messyRadio" text="Messy (Organize rarely)" />
+                                    </VBox>
+                                    
+                                    <Label text="Cleaning Schedule:" styleClass="field-label" />
+                                    <VBox spacing="5">
+                                        <CheckBox fx:id="dailyCleanCheckbox" text="Clean Daily" />
+                                        <CheckBox fx:id="weeklyCleanCheckbox" text="Clean Weekly" />
+                                        <CheckBox fx:id="monthlyCleanCheckbox" text="Deep Clean Monthly" />
+                                    </VBox>
+                                </VBox>
+                                
+                                <!-- Action Buttons -->
+                                <HBox styleClass="action-buttons" alignment="CENTER_RIGHT">
+                                    <Button fx:id="saveCleanlinessBtn" text="Save" styleClass="button-primary" />
+                                    <Button fx:id="cancelCleanlinessBtn" text="Cancel" styleClass="button-secondary" />
+                                </HBox>
+                            </VBox>
+                        </Tab>
+                        
+                        <!-- Hobbies tab -->
+                        <Tab text="Hobbies" closable="false">
+                            <VBox spacing="15" style="-fx-padding: 20;">
+                                <Label text="Hobbies" styleClass="section-header" />
+                                
+                                <VBox spacing="10">
+                                    <Label text="Your Current Hobbies:" styleClass="field-label" />
+                                    <Label fx:id="hobbiesLabel" text="Not set" />
+                                    
+                                    <Label text="Select Your Hobbies:" styleClass="field-label" />
+                                    <VBox spacing="5">
+                                        <CheckBox fx:id="readingCheckbox" text="Reading" />
+                                        <CheckBox fx:id="gamingCheckbox" text="Gaming" />
+                                        <CheckBox fx:id="sportsCheckbox" text="Sports" />
+                                        <CheckBox fx:id="musicHobbyCheckbox" text="Music" />
+                                        <CheckBox fx:id="artCheckbox" text="Art/Design" />
+                                        <CheckBox fx:id="cookingCheckbox" text="Cooking" />
+                                        <CheckBox fx:id="travelCheckbox" text="Travel" />
+                                    </VBox>
+                                    
+                                    <Label text="Other Hobbies:" styleClass="field-label" />
+                                    <TextField fx:id="otherHobbiesField" promptText="List other hobbies..." />
+                                </VBox>
+                                
+                                <!-- Action Buttons -->
+                                <HBox styleClass="action-buttons" alignment="CENTER_RIGHT">
+                                    <Button fx:id="saveHobbiesBtn" text="Save" styleClass="button-primary" />
+                                    <Button fx:id="cancelHobbiesBtn" text="Cancel" styleClass="button-secondary" />
+                                </HBox>
+                            </VBox>
+                        </Tab>
+                        
+                        <!-- Smoking tab -->
+                        <Tab text="Smoking" closable="false">
+                            <VBox spacing="15" style="-fx-padding: 20;">
+                                <Label text="Smoking Preference" styleClass="section-header" />
+                                
+                                <VBox spacing="10">
+                                    <Label text="Current Smoking Preference:" styleClass="field-label" />
+                                    <Label fx:id="smokingPrefLabel" text="Not set" />
+                                    
+                                    <Label text="Select Your Smoking Status:" styleClass="field-label" />
+                                    <VBox spacing="5">
+                                        <RadioButton fx:id="smokerRadio" text="Smoker" />
+                                        <RadioButton fx:id="nonSmokerRadio" text="Non-Smoker" />
+                                        <RadioButton fx:id="occasionalSmokerRadio" text="Occasional Smoker" />
+                                    </VBox>
+                                    
+                                    <Label text="Roommate Smoking Preference:" styleClass="field-label" />
+                                    <VBox spacing="5">
+                                        <RadioButton fx:id="acceptsSmokerRadio" text="Accept Smoker Roommate" />
+                                        <RadioButton fx:id="preferNonSmokerRadio" text="Prefer Non-Smoker Roommate" />
+                                        <RadioButton fx:id="onlyNonSmokerRadio" text="Only Accept Non-Smoker Roommate" />
+                                    </VBox>
+                                </VBox>
+                                
+                                <!-- Action Buttons -->
+                                <HBox styleClass="action-buttons" alignment="CENTER_RIGHT">
+                                    <Button fx:id="saveSmokingBtn" text="Save" styleClass="button-primary" />
+                                    <Button fx:id="cancelSmokingBtn" text="Cancel" styleClass="button-secondary" />
+                                </HBox>
+                            </VBox>
+                        </Tab>
+                        
+                        <!-- Alcohol tab -->
+                        <Tab text="Alcohol" closable="false">
+                            <VBox spacing="15" style="-fx-padding: 20;">
+                                <Label text="Alcohol Preference" styleClass="section-header" />
+                                
+                                <VBox spacing="10">
+                                    <Label text="Current Alcohol Preference:" styleClass="field-label" />
+                                    <Label fx:id="alcoholPrefLabel" text="Not set" />
+                                    
+                                    <Label text="Select Your Alcohol Status:" styleClass="field-label" />
+                                    <VBox spacing="5">
+                                        <RadioButton fx:id="drinkerRadio" text="Regular Drinker" />
+                                        <RadioButton fx:id="occasionalDrinkerRadio" text="Occasional Drinker" />
+                                        <RadioButton fx:id="nonDrinkerRadio" text="Non-Drinker" />
+                                    </VBox>
+                                    
+                                    <Label text="Roommate Alcohol Preference:" styleClass="field-label" />
+                                    <VBox spacing="5">
+                                        <RadioButton fx:id="acceptsDrinkerRadio" text="Accept Roommate who Drinks" />
+                                        <RadioButton fx:id="preferNonDrinkerRadio" text="Prefer Roommate who Doesn't Drink" />
+                                        <RadioButton fx:id="onlyNonDrinkerRadio" text="Only Accept Roommate who Doesn't Drink" />
+                                    </VBox>
+                                </VBox>
+                                
+                                <!-- Action Buttons -->
+                                <HBox styleClass="action-buttons" alignment="CENTER_RIGHT">
+                                    <Button fx:id="saveAlcoholBtn" text="Save" styleClass="button-primary" />
+                                    <Button fx:id="cancelAlcoholBtn" text="Cancel" styleClass="button-secondary" />
+                                </HBox>
+                            </VBox>
+                        </Tab>
+                        
+                        <!-- Music tab -->
+                        <Tab text="Music" closable="false">
+                            <VBox spacing="15" style="-fx-padding: 20;">
+                                <Label text="Music Preference" styleClass="section-header" />
+                                
+                                <VBox spacing="10">
+                                    <Label text="Current Music Preference:" styleClass="field-label" />
+                                    <Label fx:id="musicPrefLabel" text="Not set" />
+                                    
+                                    <Label text="Music Listening Habits:" styleClass="field-label" />
+                                    <VBox spacing="5">
+                                        <RadioButton fx:id="loudMusicRadio" text="Listen to Music Loudly" />
+                                        <RadioButton fx:id="moderateMusicRadio" text="Listen to Music at Moderate Volume" />
+                                        <RadioButton fx:id="headphonesMusicRadio" text="Use Headphones" />
+                                        <RadioButton fx:id="rareMusicRadio" text="Rarely Listen to Music" />
+                                    </VBox>
+                                    
+                                    <Label text="Music Genres You Enjoy:" styleClass="field-label" />
+                                    <VBox spacing="5">
+                                        <CheckBox fx:id="popCheckbox" text="Pop" />
+                                        <CheckBox fx:id="rockCheckbox" text="Rock" />
+                                        <CheckBox fx:id="hiphopCheckbox" text="Hip Hop/Rap" />
+                                        <CheckBox fx:id="classicalCheckbox" text="Classical" />
+                                        <CheckBox fx:id="jazzCheckbox" text="Jazz" />
+                                        <CheckBox fx:id="electronicCheckbox" text="Electronic" />
+                                        <TextField fx:id="otherMusicField" promptText="Other genres..." />
+                                    </VBox>
+                                </VBox>
+                                
+                                <!-- Action Buttons -->
+                                <HBox styleClass="action-buttons" alignment="CENTER_RIGHT">
+                                    <Button fx:id="saveMusicBtn" text="Save" styleClass="button-primary" />
+                                    <Button fx:id="cancelMusicBtn" text="Cancel" styleClass="button-secondary" />
+                                </HBox>
+                            </VBox>
+                        </Tab>
+                        
+                        <!-- Guest tab -->
+                        <Tab text="Guest" closable="false">
+                            <VBox spacing="15" style="-fx-padding: 20;">
+                                <Label text="Guest Preference" styleClass="section-header" />
+                                
+                                <VBox spacing="10">
+                                    <Label text="Current Guest Preference:" styleClass="field-label" />
+                                    <Label fx:id="guestPrefLabel" text="Not set" />
+                                    
+                                    <Label text="Hosting Guests:" styleClass="field-label" />
+                                    <VBox spacing="5">
+                                        <RadioButton fx:id="frequentGuestRadio" text="Like to have guests frequently" />
+                                        <RadioButton fx:id="occasionalGuestRadio" text="Occasionally have guests" />
+                                        <RadioButton fx:id="rareGuestRadio" text="Rarely have guests" />
+                                        <RadioButton fx:id="noGuestRadio" text="Prefer no guests" />
+                                    </VBox>
+                                    
+                                    <Label text="Overnight Guests:" styleClass="field-label" />
+                                    <VBox spacing="5">
+                                        <RadioButton fx:id="overnightOkRadio" text="Comfortable with overnight guests" />
+                                        <RadioButton fx:id="overnightRareRadio" text="Overnight guests only occasionally" />
+                                        <RadioButton fx:id="overnightNoRadio" text="No overnight guests" />
+                                    </VBox>
+                                </VBox>
+                                
+                                <!-- Action Buttons -->
+                                <HBox styleClass="action-buttons" alignment="CENTER_RIGHT">
+                                    <Button fx:id="saveGuestBtn" text="Save" styleClass="button-primary" />
+                                    <Button fx:id="cancelGuestBtn" text="Cancel" styleClass="button-secondary" />
+                                </HBox>
+                            </VBox>
+                        </Tab>
+                        
+                        <!-- Temperature tab -->
+                        <Tab text="Temperature" closable="false">
+                            <VBox spacing="15" style="-fx-padding: 20;">
+                                <Label text="Temperature Preference" styleClass="section-header" />
+                                
+                                <VBox spacing="10">
+                                    <Label text="Current Temperature Preference:" styleClass="field-label" />
+                                    <Label fx:id="tempPrefLabel" text="Not set" />
+                                    
+                                    <Label text="Room Temperature Preference:" styleClass="field-label" />
+                                    <VBox spacing="5">
+                                        <RadioButton fx:id="coldRoomRadio" text="Prefer Cold Room (Below 68°F/20°C)" />
+                                        <RadioButton fx:id="coolRoomRadio" text="Prefer Cool Room (68-72°F/20-22°C)" />
+                                        <RadioButton fx:id="moderateTempRadio" text="Prefer Moderate Temperature (72-75°F/22-24°C)" />
+                                        <RadioButton fx:id="warmRoomRadio" text="Prefer Warm Room (Above 75°F/24°C)" />
+                                    </VBox>
+                                    
+                                    <Label text="Window Preference:" styleClass="field-label" />
+                                    <VBox spacing="5">
+                                        <CheckBox fx:id="openWindowCheckbox" text="Prefer Open Windows" />
+                                        <CheckBox fx:id="fanCheckbox" text="Use Fan Regularly" />
+                                        <CheckBox fx:id="acCheckbox" text="Prefer Air Conditioning" />
+                                    </VBox>
+                                </VBox>
+                                
+                                <!-- Action Buttons -->
+                                <HBox styleClass="action-buttons" alignment="CENTER_RIGHT">
+                                    <Button fx:id="saveTempBtn" text="Save" styleClass="button-primary" />
+                                    <Button fx:id="cancelTempBtn" text="Cancel" styleClass="button-secondary" />
+                                </HBox>
+                            </VBox>
+                        </Tab>
+                        
+                        <!-- Room Type tab -->
+                        <Tab text="Room Type" closable="false">
+                            <VBox spacing="15" style="-fx-padding: 20;">
+                                <Label text="Room Type Preference" styleClass="section-header" />
+                                
+                                <VBox spacing="10">
+                                    <Label text="Current Room Type Preference:" styleClass="field-label" />
+                                    <Label fx:id="roomTypePrefLabel" text="Not set" />
+                                    
+                                    <Label text="Room Type Preference:" styleClass="field-label" />
+                                    <VBox spacing="5">
+                                        <RadioButton fx:id="singleRoomRadio" text="Single Room" />
+                                        <RadioButton fx:id="doubleRoomRadio" text="Double Room" />
+                                        <RadioButton fx:id="tripleRoomRadio" text="Triple Room" />
+                                        <RadioButton fx:id="suiteRadio" text="Suite" />
+                                        <RadioButton fx:id="apartmentRadio" text="Apartment-Style" />
+                                    </VBox>
+                                    
+                                    <Label text="Room Amenities Priority:" styleClass="field-label" />
+                                    <VBox spacing="5">
+                                        <CheckBox fx:id="privateRestroomCheckbox" text="Private Restroom" />
+                                        <CheckBox fx:id="kitchenCheckbox" text="Kitchen Access" />
+                                        <CheckBox fx:id="livingAreaCheckbox" text="Separate Living Area" />
+                                        <CheckBox fx:id="quietRoomCheckbox" text="Quiet Room Designation" />
+                                    </VBox>
+                                </VBox>
+                                
+                                <!-- Action Buttons -->
+                                <HBox styleClass="action-buttons" alignment="CENTER_RIGHT">
+                                    <Button fx:id="saveRoomTypeBtn" text="Save" styleClass="button-primary" />
+                                    <Button fx:id="cancelRoomTypeBtn" text="Cancel" styleClass="button-secondary" />
+                                </HBox>
+                            </VBox>
+                        </Tab>
+                        
+                        <!-- Floor Preference tab -->
+                        <Tab text="Floor Preference" closable="false">
+                            <VBox spacing="15" style="-fx-padding: 20;">
+                                <Label text="Floor Preference" styleClass="section-header" />
+                                
+                                <VBox spacing="10">
+                                    <Label text="Current Floor Preference:" styleClass="field-label" />
+                                    <Label fx:id="floorPrefLabel" text="Not set" />
+                                    
+                                    <Label text="Floor Level Preference:" styleClass="field-label" />
+                                    <VBox spacing="5">
+                                        <RadioButton fx:id="groundFloorRadio" text="Ground Floor" />
+                                        <RadioButton fx:id="lowerFloorRadio" text="Lower Floors (2-3)" />
+                                        <RadioButton fx:id="middleFloorRadio" text="Middle Floors (4-6)" />
+                                        <RadioButton fx:id="upperFloorRadio" text="Upper Floors (7+)" />
+                                        <RadioButton fx:id="noFloorPrefRadio" text="No Preference" />
+                                    </VBox>
+                                    
+                                    <Label text="Reasons for Floor Preference:" styleClass="field-label" />
+                                    <VBox spacing="5">
+                                        <CheckBox fx:id="noiseCheckbox" text="Noise Concerns" />
+                                        <CheckBox fx:id="accessCheckbox" text="Easy Access" />
+                                        <CheckBox fx:id="viewCheckbox" text="Better View" />
+                                        <CheckBox fx:id="exerciseCheckbox" text="Exercise (Stairs)" />
+                                        <CheckBox fx:id="elevatorCheckbox" text="Near Elevator" />
+                                        <TextField fx:id="otherFloorReasonField" promptText="Other reasons..." />
+                                    </VBox>
+                                </VBox>
+                                
+                                <!-- Action Buttons -->
+                                <HBox styleClass="action-buttons" alignment="CENTER_RIGHT">
+                                    <Button fx:id="saveFloorBtn" text="Save" styleClass="button-primary" />
+                                    <Button fx:id="cancelFloorBtn" text="Cancel" styleClass="button-secondary" />
+                                </HBox>
+                            </VBox>
+                        </Tab>
+                    </TabPane>
+                </VBox>
+            </Tab>
+            
+            <Tab text="Personal Timeline" closable="false">
+                <ScrollPane styleClass="timeline-scrollpane" fitToWidth="true">
+                    <VBox fx:id="timelineContainer" styleClass="timeline-container" />
+                </ScrollPane>
+            </Tab>
+            
+            <Tab text="History" closable="false">
+                <VBox spacing="15" style="-fx-padding: 20;">
+                    <HBox alignment="CENTER_RIGHT" spacing="10">
+                        <Label text="Filter:" />
+                        <ComboBox fx:id="historyFilterCombo" prefWidth="200" />
+                    </HBox>
+                    
+                    <TableView fx:id="historyTable" styleClass="history-table" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn text="Date" prefWidth="150" />
+                            <TableColumn text="Type" prefWidth="150" />
+                            <TableColumn text="Description" prefWidth="300" />
+                            <TableColumn text="Status" prefWidth="150" />
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+        </TabPane>
+    </VBox>
+    <stylesheets>
+        <URL value="@../styles/global.css" />
+        <URL value="@../styles/preferences.css" />
+    </stylesheets>
+</ScrollPane>

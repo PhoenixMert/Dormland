@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<VBox spacing="20" alignment="CENTER" xmlns:fx="http://javafx.com/fxml" fx:controller="com.dormland.controller.ProfileCreationController">
+    <padding>
+        <Insets top="40" right="40" bottom="40" left="40" />
+    </padding>
+    <Label text="Select Your Interests" style="-fx-font-size: 20; -fx-font-weight: bold;" />
+    <ListView fx:id="interestsListView" prefHeight="200" />
+    <Button fx:id="continueButton" text="Continue" />
+</VBox>

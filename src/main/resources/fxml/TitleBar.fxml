@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.shape.SVGPath?>
+
+<HBox xmlns:fx="http://javafx.com/fxml" fx:id="titleBar" 
+      styleClass="title-bar" alignment="CENTER_LEFT"
+      fx:controller="com.dormland.controller.TitleBarController">
+    
+    <!-- Draggable area (for moving the window) -->
+    <HBox fx:id="dragArea" styleClass="drag-area" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+        <Label fx:id="titleLabel" styleClass="title-label" text="DormLand" />
+    </HBox>
+    
+    <!-- Window controls -->
+    <fx:include source="WindowControls.fxml" />
+</HBox>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.shape.SVGPath?>
+
+<HBox xmlns:fx="http://javafx.com/fxml" 
+      fx:controller="com.dormland.controller.WindowControlsController"
+      alignment="CENTER_RIGHT" styleClass="window-controls-container" spacing="8">
+    <Button fx:id="minimizeBtn" styleClass="window-control-button, minimize-button" onAction="#handleMinimize">
+        <graphic>
+            <SVGPath content="M19,13H5V11H19V13Z" styleClass="window-control-icon, minimize-icon"/>
+        </graphic>
+    </Button>
+    <Button fx:id="maximizeBtn" styleClass="window-control-button, maximize-button" onAction="#handleMaximize">
+        <graphic>
+            <SVGPath fx:id="maximizeIcon" content="M4,4H20V20H4V4M6,8V18H18V8H6Z" styleClass="window-control-icon, maximize-icon"/>
+        </graphic>
+    </Button>
+    <Button fx:id="closeBtn" styleClass="window-control-button, close-button" onAction="#handleClose">
+        <graphic>
+            <SVGPath content="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z" 
+                    styleClass="window-control-icon, close-icon"/>
+        </graphic>
+    </Button>
+    <padding>
+        <Insets right="10" />
+    </padding>
+</HBox>

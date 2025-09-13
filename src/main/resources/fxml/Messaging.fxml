@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Text?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.dormland.controller.MessagingController" spacing="20">
+    <!-- Header -->
+    <VBox styleClass="card">
+        <Label text="Community Messages" styleClass="header-label"/>
+        <Label text="Connect with your dorm community" styleClass="subheader-label"/>
+    </VBox>
+
+    <!-- Main Content -->
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+        <!-- Contacts List -->
+        <VBox spacing="10" prefWidth="250" styleClass="card">
+            <Label text="Contacts" styleClass="header-label"/>
+            
+            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="search-container">
+                <TextField fx:id="searchContactField" promptText="Search contacts" styleClass="search-field" HBox.hgrow="ALWAYS"/>
+            </HBox>
+            
+            <ListView fx:id="contactsList" VBox.vgrow="ALWAYS" styleClass="contacts-list">
+                <placeholder>
+                    <Label text="No contacts found"/>
+                </placeholder>
+            </ListView>
+        </VBox>
+
+        <!-- Messages Area -->
+        <VBox spacing="0" HBox.hgrow="ALWAYS" styleClass="card, chat-container">
+            <!-- Chat Header with contact info -->
+            <HBox fx:id="chatHeader" alignment="CENTER_LEFT" spacing="15" styleClass="chat-header">
+                <StackPane>
+                    <Circle fx:id="contactAvatar" radius="20" styleClass="avatar-circle" />
+                    <Text fx:id="avatarInitials" styleClass="avatar-text" />
+                </StackPane>
+                
+                <VBox>
+                    <Label fx:id="chatHeaderLabel" text="Select a contact" styleClass="chat-name-label"/>
+                    <Label fx:id="contactStatusLabel" text="Click a contact to start messaging" styleClass="status-label"/>
+                </VBox>
+                
+                <Region HBox.hgrow="ALWAYS" />
+                
+                <Button fx:id="infoButton" text="Info" styleClass="header-button" />
+            </HBox>
+            
+            <!-- Messages List -->
+            <ScrollPane fx:id="messagesScrollPane" fitToWidth="true" fitToHeight="true" VBox.vgrow="ALWAYS" 
+                       styleClass="messages-scroll-pane" hbarPolicy="NEVER">
+                <VBox fx:id="messagesContainer" spacing="15" styleClass="messages-container">
+                    <padding>
+                        <Insets top="15" right="15" bottom="15" left="15" />
+                    </padding>
+                    <!-- Messages will be added here dynamically -->
+                </VBox>
+            </ScrollPane>
+            
+            <!-- Message Input -->
+            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="message-input-container">
+                <Button fx:id="attachButton" text="+" styleClass="circle-button"/>
+                <TextField fx:id="messageField" promptText="Type a message..." HBox.hgrow="ALWAYS" styleClass="message-input"/>
+                <Button fx:id="sendButton" text="Send" styleClass="button-primary, send-button"/>
+            </HBox>
+        </VBox>
+    </HBox>
+</VBox>

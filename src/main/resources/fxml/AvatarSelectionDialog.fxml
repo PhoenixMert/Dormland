@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.dormland.controller.AvatarSelectionController"
+      prefWidth="600.0" prefHeight="500.0"
+      styleClass="avatar-selection-container"
+      stylesheets="/styles/global.css"
+      spacing="15">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Choose Your Profile Display" styleClass="avatar-selection-title"/>
+    <Label text="Select from avatars, gradients, or solid colors to personalize your profile"/>
+
+    <TabPane fx:id="mainTabPane" styleClass="avatar-tab-pane" VBox.vgrow="ALWAYS">
+        <Tab text="Avatars" closable="false">
+            <VBox spacing="10" styleClass="avatars-pane">
+                <padding>
+                    <Insets top="15" right="10" bottom="10" left="10"/>
+                </padding>
+                <TabPane fx:id="genderTabPane" styleClass="gender-tab-pane">
+                    <Tab text="Male" closable="false">
+                        <FlowPane fx:id="maleAvatarsPane" hgap="20" vgap="20" alignment="CENTER">
+                            <padding>
+                                <Insets top="20" right="20" bottom="20" left="20"/>
+                            </padding>
+                        </FlowPane>
+                    </Tab>
+                    <Tab text="Female" closable="false">
+                        <FlowPane fx:id="femaleAvatarsPane" hgap="20" vgap="20" alignment="CENTER">
+                            <padding>
+                                <Insets top="20" right="20" bottom="20" left="20"/>
+                            </padding>
+                        </FlowPane>
+                    </Tab>
+                </TabPane>
+            </VBox>
+        </Tab>
+        <Tab text="Gradients" closable="false">
+            <FlowPane fx:id="gradientsPane" hgap="20" vgap="20" alignment="CENTER" styleClass="gradients-pane">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+            </FlowPane>
+        </Tab>
+        <Tab text="Plain Colors" closable="false">
+            <FlowPane fx:id="colorsPane" hgap="20" vgap="20" alignment="CENTER" styleClass="colors-pane">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+            </FlowPane>
+        </Tab>
+    </TabPane>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancel" onAction="#handleCancel" styleClass="button-secondary"/>
+        <Button fx:id="selectButton" text="Select" onAction="#handleSelect" styleClass="button-primary" disable="true"/>
+    </HBox>
+</VBox>

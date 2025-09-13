@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.dormland.controller.SignupController" styleClass="root">
+    <VBox alignment="CENTER" spacing="20" maxWidth="450" styleClass="card">
+        <padding>
+            <Insets top="30" right="30" bottom="30" left="30" />
+        </padding>
+        
+        <!-- App Logo/Title -->
+        <Label text="DormLand" styleClass="header-label" style="-fx-font-size: 28px;" />
+        <Label text="Create your account" styleClass="subheader-label" />
+        
+        <!-- Signup Form -->
+        <VBox spacing="15" VBox.vgrow="ALWAYS">
+            <Label text="Sign Up" styleClass="header-label" style="-fx-font-size: 22px;" />
+            
+            <GridPane hgap="15" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50" />
+                    <ColumnConstraints percentWidth="50" />
+                </columnConstraints>
+                
+                <TextField fx:id="nameField" promptText="Name" styleClass="text-field" 
+                          GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="lastNameField" promptText="Last Name" styleClass="text-field" 
+                          GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                
+                <TextField fx:id="emailField" promptText="Email Address" styleClass="text-field" 
+                          GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.columnSpan="2" />
+                
+                <TextField fx:id="bilkentIdField" promptText="Bilkent ID (8 digits)" styleClass="text-field" 
+                          GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2" />
+                
+                <PasswordField fx:id="passwordField" promptText="Password" styleClass="text-field" 
+                          GridPane.columnIndex="0" GridPane.rowIndex="3" GridPane.columnSpan="2" />
+                
+                <PasswordField fx:id="confirmPasswordField" promptText="Confirm Password" styleClass="text-field" 
+                          GridPane.columnIndex="0" GridPane.rowIndex="4" GridPane.columnSpan="2" />
+            </GridPane>
+            
+            <CheckBox fx:id="termsCheckbox" text="I agree to the Terms and Conditions" />
+            
+            <Button fx:id="signupButton" text="Create Account" styleClass="button-primary" 
+                   maxWidth="Infinity" onAction="#handleSignup" />
+            
+            <HBox alignment="CENTER" spacing="5">
+                <Label text="Already have an account?" styleClass="subheader-label" />
+                <Hyperlink fx:id="loginLink" text="Sign in" onAction="#goToLogin" />
+            </HBox>
+        </VBox>
+    </VBox>
+</StackPane>

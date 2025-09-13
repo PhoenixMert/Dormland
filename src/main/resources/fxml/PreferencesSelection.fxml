@@ -1,0 +1,645 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane prefHeight="700.0" prefWidth="1000.0" styleClass="preferences-container" stylesheets="@../styles/preferences.css" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.dormland.controller.PreferencesSelectionController">
+   <center>
+      <VBox alignment="CENTER" spacing="20.0" styleClass="main-content-box">
+         <children>
+            <Label styleClass="header-label" text="Set Your Preferences">
+               <font>
+                  <Font name="System Bold" size="28.0" />
+               </font>
+            </Label>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="welcome-text" text="Welcome to DormLand! Let's personalize your experience by setting your preferences. This will help us find the perfect room and compatible roommates for you." textAlignment="CENTER" wrappingWidth="700.0">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Text>
+            
+            <!-- Slides Container -->
+            <StackPane fx:id="slideContainer" VBox.vgrow="ALWAYS">
+               <!-- Define Toggle Groups --> 
+               <fx:define>
+                  <ToggleGroup fx:id="studyHabitsGroup" />
+                  <ToggleGroup fx:id="sleepScheduleGroup" />
+                  <ToggleGroup fx:id="socialPrefGroup" />
+                  <ToggleGroup fx:id="cleanlinessGroup" />
+                  <ToggleGroup fx:id="smokingGroup" />
+                  <ToggleGroup fx:id="alcoholGroup" />
+                  <ToggleGroup fx:id="musicGroup" />
+                  <ToggleGroup fx:id="guestGroup" />
+                  <ToggleGroup fx:id="tempGroup" />
+                  <ToggleGroup fx:id="roomTypeGroup" />
+                  <ToggleGroup fx:id="floorGroup" />
+               </fx:define>
+            
+               <!-- Study Habits Slide -->
+               <VBox fx:id="studyHabitsSlide" alignment="CENTER" styleClass="slide, study-slide">
+                  <children>
+                     <VBox alignment="CENTER_LEFT" spacing="10.0" styleClass="question-container">
+                        <children>
+                           <Label styleClass="question-label" text="Study Habits">
+                              <font>
+                                 <Font name="System Bold" size="24.0" />
+                              </font>
+                           </Label>
+                           <Label styleClass="question-description" text="When do you prefer to study? This helps match you with roommates who have compatible study schedules." wrapText="true">
+                              <font>
+                                 <Font size="14.0" />
+                              </font>
+                           </Label>
+                        </children>
+                     </VBox>
+                     <HBox alignment="CENTER" spacing="20.0">
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="🌅" />
+                              <RadioButton fx:id="studyEarly" mnemonicParsing="false" styleClass="option-radio" text="Early Bird" toggleGroup="$studyHabitsGroup" />
+                              <Label styleClass="option-description" text="I prefer mornings and afternoons" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="🌙" />
+                              <RadioButton fx:id="studyLate" mnemonicParsing="false" styleClass="option-radio" text="Night Owl" toggleGroup="$studyHabitsGroup" />
+                              <Label styleClass="option-description" text="I prefer evenings and nights" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="⏱️" />
+                              <RadioButton fx:id="studyFlexible" mnemonicParsing="false" styleClass="option-radio" text="Flexible" toggleGroup="$studyHabitsGroup" />
+                              <Label styleClass="option-description" text="I can adapt to any time" />
+                           </children>
+                        </VBox>
+                     </HBox>
+                  </children>
+               </VBox>
+               
+               <!-- Sleep Schedule Slide -->
+               <VBox fx:id="sleepScheduleSlide" alignment="CENTER" styleClass="slide, sleep-slide">
+                  <children>
+                     <VBox alignment="CENTER_LEFT" spacing="10.0" styleClass="question-container">
+                        <children>
+                           <Label styleClass="question-label" text="Sleep Schedule">
+                              <font>
+                                 <Font name="System Bold" size="24.0" />
+                              </font>
+                           </Label>
+                           <Label styleClass="question-description" text="What is your usual sleep pattern? Having compatible sleep schedules helps reduce disruptions." wrapText="true">
+                              <font>
+                                 <Font size="14.0" />
+                              </font>
+                           </Label>
+                        </children>
+                     </VBox>
+                     <HBox alignment="CENTER" spacing="20.0">
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="😴" />
+                              <RadioButton fx:id="sleepEarly" mnemonicParsing="false" styleClass="option-radio" text="Early to bed/early to rise" toggleGroup="$sleepScheduleGroup" />
+                              <Label styleClass="option-description" text="Sleep by 11 PM, wake by 7 AM" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="🦉" />
+                              <RadioButton fx:id="sleepLate" mnemonicParsing="false" styleClass="option-radio" text="Late to bed/late to rise" toggleGroup="$sleepScheduleGroup" />
+                              <Label styleClass="option-description" text="Sleep after midnight, wake later" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="🔄" />
+                              <RadioButton fx:id="sleepMixed" mnemonicParsing="false" styleClass="option-radio" text="Mixed/irregular schedule" toggleGroup="$sleepScheduleGroup" />
+                              <Label styleClass="option-description" text="No fixed sleep pattern" />
+                           </children>
+                        </VBox>
+                     </HBox>
+                  </children>
+               </VBox>
+               
+               <!-- Social Preference Slide -->
+               <VBox fx:id="socialPreferenceSlide" alignment="CENTER" styleClass="slide, social-slide">
+                  <children>
+                     <VBox alignment="CENTER_LEFT" spacing="10.0" styleClass="question-container">
+                        <children>
+                           <Label styleClass="question-label" text="Social Preference">
+                              <font>
+                                 <Font name="System Bold" size="24.0" />
+                              </font>
+                           </Label>
+                           <Label styleClass="question-description" text="How social are you? This helps match you with roommates who have similar social expectations." wrapText="true">
+                              <font>
+                                 <Font size="14.0" />
+                              </font>
+                           </Label>
+                        </children>
+                     </VBox>
+                     <HBox alignment="CENTER" spacing="20.0">
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="🎉" />
+                              <RadioButton fx:id="socialOutgoing" mnemonicParsing="false" styleClass="option-radio" text="Outgoing/Social" toggleGroup="$socialPrefGroup" />
+                              <Label styleClass="option-description" text="I love socializing and meeting new people" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="🤝" />
+                              <RadioButton fx:id="socialModerate" mnemonicParsing="false" styleClass="option-radio" text="Moderately Social" toggleGroup="$socialPrefGroup" />
+                              <Label styleClass="option-description" text="I enjoy socializing sometimes" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="🧘" />
+                              <RadioButton fx:id="socialQuiet" mnemonicParsing="false" styleClass="option-radio" text="Quiet/Private" toggleGroup="$socialPrefGroup" />
+                              <Label styleClass="option-description" text="I prefer quiet and privacy" />
+                           </children>
+                        </VBox>
+                     </HBox>
+                  </children>
+               </VBox>
+               
+               <!-- Cleanliness Slide -->
+               <VBox fx:id="cleanlinessSlide" alignment="CENTER" styleClass="slide, cleanliness-slide">
+                  <children>
+                     <VBox alignment="CENTER_LEFT" spacing="10.0" styleClass="question-container">
+                        <children>
+                           <Label styleClass="question-label" text="Cleanliness">
+                              <font>
+                                 <Font name="System Bold" size="24.0" />
+                              </font>
+                           </Label>
+                           <Label styleClass="question-description" text="What are your cleanliness standards? Matching cleanliness preferences helps reduce conflicts." wrapText="true">
+                              <font>
+                                 <Font size="14.0" />
+                              </font>
+                           </Label>
+                        </children>
+                     </VBox>
+                     <HBox alignment="CENTER" spacing="20.0">
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="✨" />
+                              <RadioButton fx:id="cleanVery" mnemonicParsing="false" styleClass="option-radio" text="Very Clean" toggleGroup="$cleanlinessGroup" />
+                              <Label styleClass="option-description" text="I keep things spotless and organized" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="🧹" />
+                              <RadioButton fx:id="cleanModerate" mnemonicParsing="false" styleClass="option-radio" text="Moderately Clean" toggleGroup="$cleanlinessGroup" />
+                              <Label styleClass="option-description" text="I clean regularly but not obsessive" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="🛋️" />
+                              <RadioButton fx:id="cleanRelaxed" mnemonicParsing="false" styleClass="option-radio" text="Relaxed" toggleGroup="$cleanlinessGroup" />
+                              <Label styleClass="option-description" text="I'm comfortable with some clutter" />
+                           </children>
+                        </VBox>
+                     </HBox>
+                  </children>
+               </VBox>
+               
+               <!-- Hobbies Slide -->
+               <VBox fx:id="hobbiesSlide" alignment="CENTER" styleClass="slide, hobbies-slide">
+                  <children>
+                     <VBox alignment="CENTER_LEFT" spacing="10.0" styleClass="question-container">
+                        <children>
+                           <Label styleClass="question-label" text="Hobbies &amp; Interests">
+                              <font>
+                                 <Font name="System Bold" size="24.0" />
+                              </font>
+                           </Label>
+                           <Label styleClass="question-description" text="What are your hobbies and interests? Select all that apply. Shared interests can create better roommate dynamics." wrapText="true">
+                              <font>
+                                 <Font size="14.0" />
+                              </font>
+                           </Label>
+                        </children>
+                     </VBox>
+                     <VBox alignment="CENTER" spacing="15.0">
+                        <HBox alignment="CENTER" spacing="20.0">
+                           <VBox alignment="CENTER" spacing="5.0" styleClass="hobby-option-box">
+                              <children>
+                                 <Label styleClass="option-emoji" text="🏀" />
+                                 <CheckBox fx:id="hobbySports" mnemonicParsing="false" styleClass="hobby-checkbox" text="Sports" />
+                              </children>
+                           </VBox>
+                           <VBox alignment="CENTER" spacing="5.0" styleClass="hobby-option-box">
+                              <children>
+                                 <Label styleClass="option-emoji" text="🎮" />
+                                 <CheckBox fx:id="hobbyGaming" mnemonicParsing="false" styleClass="hobby-checkbox" text="Gaming" />
+                              </children>
+                           </VBox>
+                           <VBox alignment="CENTER" spacing="5.0" styleClass="hobby-option-box">
+                              <children>
+                                 <Label styleClass="option-emoji" text="📚" />
+                                 <CheckBox fx:id="hobbyReading" mnemonicParsing="false" styleClass="hobby-checkbox" text="Reading" />
+                              </children>
+                           </VBox>
+                           <VBox alignment="CENTER" spacing="5.0" styleClass="hobby-option-box">
+                              <children>
+                                 <Label styleClass="option-emoji" text="🎵" />
+                                 <CheckBox fx:id="hobbyMusic" mnemonicParsing="false" styleClass="hobby-checkbox" text="Music" />
+                              </children>
+                           </VBox>
+                        </HBox>
+                        <HBox alignment="CENTER" spacing="20.0">
+                           <VBox alignment="CENTER" spacing="5.0" styleClass="hobby-option-box">
+                              <children>
+                                 <Label styleClass="option-emoji" text="🎨" />
+                                 <CheckBox fx:id="hobbyArt" mnemonicParsing="false" styleClass="hobby-checkbox" text="Art" />
+                              </children>
+                           </VBox>
+                           <VBox alignment="CENTER" spacing="5.0" styleClass="hobby-option-box">
+                              <children>
+                                 <Label styleClass="option-emoji" text="🍳" />
+                                 <CheckBox fx:id="hobbyCooking" mnemonicParsing="false" styleClass="hobby-checkbox" text="Cooking" />
+                              </children>
+                           </VBox>
+                           <VBox alignment="CENTER" spacing="5.0" styleClass="hobby-option-box">
+                              <children>
+                                 <Label styleClass="option-emoji" text="✈️" />
+                                 <CheckBox fx:id="hobbyTravel" mnemonicParsing="false" styleClass="hobby-checkbox" text="Travel" />
+                              </children>
+                           </VBox>
+                           <VBox alignment="CENTER" spacing="5.0" styleClass="hobby-option-box">
+                              <children>
+                                 <Label styleClass="option-emoji" text="🎬" />
+                                 <CheckBox fx:id="hobbyMovies" mnemonicParsing="false" styleClass="hobby-checkbox" text="Movies" />
+                              </children>
+                           </VBox>
+                        </HBox>
+                        <HBox alignment="CENTER" spacing="10.0">
+                           <children>
+                              <Label text="Other:" />
+                              <TextField fx:id="otherHobbyField" prefWidth="300.0" promptText="Enter any other hobbies..." />
+                           </children>
+                        </HBox>
+                     </VBox>
+                  </children>
+               </VBox>
+               
+               <!-- Smoking Habits Slide -->
+               <VBox fx:id="smokingSlide" alignment="CENTER" styleClass="slide, smoking-slide">
+                  <children>
+                     <VBox alignment="CENTER_LEFT" spacing="10.0" styleClass="question-container">
+                        <children>
+                           <Label styleClass="question-label" text="Smoking Habits">
+                              <font>
+                                 <Font name="System Bold" size="24.0" />
+                              </font>
+                           </Label>
+                           <Label styleClass="question-description" text="What are your smoking habits? This is important for health and comfort compatibility." wrapText="true">
+                              <font>
+                                 <Font size="14.0" />
+                              </font>
+                           </Label>
+                        </children>
+                     </VBox>
+                     <HBox alignment="CENTER" spacing="20.0">
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="🚭" />
+                              <RadioButton fx:id="smokingNever" mnemonicParsing="false" styleClass="option-radio" text="Non-smoker" toggleGroup="$smokingGroup" />
+                              <Label styleClass="option-description" text="I don't smoke at all" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="🚬" />
+                              <RadioButton fx:id="smokingOccasionally" mnemonicParsing="false" styleClass="option-radio" text="Occasional smoker" toggleGroup="$smokingGroup" />
+                              <Label styleClass="option-description" text="I smoke occasionally" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="💨" />
+                              <RadioButton fx:id="smokingRegularly" mnemonicParsing="false" styleClass="option-radio" text="Regular smoker" toggleGroup="$smokingGroup" />
+                              <Label styleClass="option-description" text="I smoke regularly" />
+                           </children>
+                        </VBox>
+                     </HBox>
+                  </children>
+               </VBox>
+               
+               <!-- Alcohol Consumption Slide -->
+               <VBox fx:id="alcoholSlide" alignment="CENTER" styleClass="slide, alcohol-slide">
+                  <children>
+                     <VBox alignment="CENTER_LEFT" spacing="10.0" styleClass="question-container">
+                        <children>
+                           <Label styleClass="question-label" text="Alcohol Consumption">
+                              <font>
+                                 <Font name="System Bold" size="24.0" />
+                              </font>
+                           </Label>
+                           <Label styleClass="question-description" text="What are your alcohol habits? Understanding this helps ensure lifestyle compatibility." wrapText="true">
+                              <font>
+                                 <Font size="14.0" />
+                              </font>
+                           </Label>
+                        </children>
+                     </VBox>
+                     <HBox alignment="CENTER" spacing="20.0">
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="🚱" />
+                              <RadioButton fx:id="alcoholNever" mnemonicParsing="false" styleClass="option-radio" text="Don't drink" toggleGroup="$alcoholGroup" />
+                              <Label styleClass="option-description" text="I don't consume alcohol" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="🥂" />
+                              <RadioButton fx:id="alcoholOccasionally" mnemonicParsing="false" styleClass="option-radio" text="Occasional drinker" toggleGroup="$alcoholGroup" />
+                              <Label styleClass="option-description" text="I drink on special occasions" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="🍻" />
+                              <RadioButton fx:id="alcoholRegularly" mnemonicParsing="false" styleClass="option-radio" text="Regular drinker" toggleGroup="$alcoholGroup" />
+                              <Label styleClass="option-description" text="I drink frequently" />
+                           </children>
+                        </VBox>
+                     </HBox>
+                  </children>
+               </VBox>
+               
+               <!-- Music Preferences Slide -->
+               <VBox fx:id="musicSlide" alignment="CENTER" styleClass="slide, music-slide">
+                  <children>
+                     <VBox alignment="CENTER_LEFT" spacing="10.0" styleClass="question-container">
+                        <children>
+                           <Label styleClass="question-label" text="Music &amp; Sound">
+                              <font>
+                                 <Font name="System Bold" size="24.0" />
+                              </font>
+                           </Label>
+                           <Label styleClass="question-description" text="How do you prefer to play music in your living space? This helps ensure sound compatibility." wrapText="true">
+                              <font>
+                                 <Font size="14.0" />
+                              </font>
+                           </Label>
+                        </children>
+                     </VBox>
+                     <HBox alignment="CENTER" spacing="20.0">
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="🔊" />
+                              <RadioButton fx:id="musicLoud" mnemonicParsing="false" styleClass="option-radio" text="Play music loudly" toggleGroup="$musicGroup" />
+                              <Label styleClass="option-description" text="I like to hear my music clearly" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="🔉" />
+                              <RadioButton fx:id="musicModerate" mnemonicParsing="false" styleClass="option-radio" text="Play music at moderate volume" toggleGroup="$musicGroup" />
+                              <Label styleClass="option-description" text="I play music at a reasonable level" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="🎧" />
+                              <RadioButton fx:id="musicEarphones" mnemonicParsing="false" styleClass="option-radio" text="Use earphones" toggleGroup="$musicGroup" />
+                              <Label styleClass="option-description" text="I mainly use headphones" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="🔇" />
+                              <RadioButton fx:id="musicRarely" mnemonicParsing="false" styleClass="option-radio" text="Rarely play music" toggleGroup="$musicGroup" />
+                              <Label styleClass="option-description" text="I prefer a quiet environment" />
+                           </children>
+                        </VBox>
+                     </HBox>
+                  </children>
+               </VBox>
+               
+               <!-- Guest Frequency Slide -->
+               <VBox fx:id="guestSlide" alignment="CENTER" styleClass="slide, guest-slide">
+                  <children>
+                     <VBox alignment="CENTER_LEFT" spacing="10.0" styleClass="question-container">
+                        <children>
+                           <Label styleClass="question-label" text="Guest Frequency">
+                              <font>
+                                 <Font name="System Bold" size="24.0" />
+                              </font>
+                           </Label>
+                           <Label styleClass="question-description" text="How often do you plan to have guests over? This helps match roommates with similar expectations about visitors." wrapText="true">
+                              <font>
+                                 <Font size="14.0" />
+                              </font>
+                           </Label>
+                        </children>
+                     </VBox>
+                     <HBox alignment="CENTER" spacing="20.0">
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="👥" />
+                              <RadioButton fx:id="guestFrequently" mnemonicParsing="false" styleClass="option-radio" text="Host guests frequently" toggleGroup="$guestGroup" />
+                              <Label styleClass="option-description" text="I often have friends visit" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="👤" />
+                              <RadioButton fx:id="guestOccasionally" mnemonicParsing="false" styleClass="option-radio" text="Host guests occasionally" toggleGroup="$guestGroup" />
+                              <Label styleClass="option-description" text="I sometimes have visitors" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="🔒" />
+                              <RadioButton fx:id="guestRarely" mnemonicParsing="false" styleClass="option-radio" text="Rarely host guests" toggleGroup="$guestGroup" />
+                              <Label styleClass="option-description" text="I rarely have visitors" />
+                           </children>
+                        </VBox>
+                     </HBox>
+                  </children>
+               </VBox>
+               
+               <!-- Temperature Preference Slide -->
+               <VBox fx:id="tempSlide" alignment="CENTER" styleClass="slide, temp-slide">
+                  <children>
+                     <VBox alignment="CENTER_LEFT" spacing="10.0" styleClass="question-container">
+                        <children>
+                           <Label styleClass="question-label" text="Temperature Preference">
+                              <font>
+                                 <Font name="System Bold" size="24.0" />
+                              </font>
+                           </Label>
+                           <Label styleClass="question-description" text="What room temperature do you prefer? Temperature preference is a common source of roommate disagreement." wrapText="true">
+                              <font>
+                                 <Font size="14.0" />
+                              </font>
+                           </Label>
+                        </children>
+                     </VBox>
+                     <HBox alignment="CENTER" spacing="20.0">
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="🔥" />
+                              <RadioButton fx:id="tempWarm" mnemonicParsing="false" styleClass="option-radio" text="Warm room" toggleGroup="$tempGroup" />
+                              <Label styleClass="option-description" text="I prefer it warm (above 22°C)" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="🌡️" />
+                              <RadioButton fx:id="tempModerate" mnemonicParsing="false" styleClass="option-radio" text="Moderate temperature" toggleGroup="$tempGroup" />
+                              <Label styleClass="option-description" text="I prefer around 20-22°C" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="❄️" />
+                              <RadioButton fx:id="tempCool" mnemonicParsing="false" styleClass="option-radio" text="Cool room" toggleGroup="$tempGroup" />
+                              <Label styleClass="option-description" text="I prefer it cooler (below 20°C)" />
+                           </children>
+                        </VBox>
+                     </HBox>
+                  </children>
+               </VBox>
+               
+               <!-- Room Type Preference Slide -->
+               <VBox fx:id="roomTypeSlide" alignment="CENTER" styleClass="slide, room-slide">
+                  <children>
+                     <VBox alignment="CENTER_LEFT" spacing="10.0" styleClass="question-container">
+                        <children>
+                           <Label styleClass="question-label" text="Room Type Preference">
+                              <font>
+                                 <Font name="System Bold" size="24.0" />
+                              </font>
+                           </Label>
+                           <Label styleClass="question-description" text="What type of room would you prefer? This helps us assign you to appropriate housing options." wrapText="true">
+                              <font>
+                                 <Font size="14.0" />
+                              </font>
+                           </Label>
+                        </children>
+                     </VBox>
+                     <HBox alignment="CENTER" spacing="20.0">
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="1️⃣" />
+                              <RadioButton fx:id="roomSingle" mnemonicParsing="false" styleClass="option-radio" text="Single Room" toggleGroup="$roomTypeGroup" />
+                              <Label styleClass="option-description" text="Private room for one person" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="2️⃣" />
+                              <RadioButton fx:id="roomDouble" mnemonicParsing="false" styleClass="option-radio" text="Double Room (shared)" toggleGroup="$roomTypeGroup" />
+                              <Label styleClass="option-description" text="Room shared with one roommate" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="3️⃣" />
+                              <RadioButton fx:id="roomTriple" mnemonicParsing="false" styleClass="option-radio" text="Triple Room" toggleGroup="$roomTypeGroup" />
+                              <Label styleClass="option-description" text="Room shared with two roommates" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="4️⃣" />
+                              <RadioButton fx:id="roomQuad" mnemonicParsing="false" styleClass="option-radio" text="Quad Room" toggleGroup="$roomTypeGroup" />
+                              <Label styleClass="option-description" text="Room shared with three roommates" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="🏠" />
+                              <RadioButton fx:id="roomSuite" mnemonicParsing="false" styleClass="option-radio" text="Suite Style" toggleGroup="$roomTypeGroup" />
+                              <Label styleClass="option-description" text="Private bedroom in shared suite" />
+                           </children>
+                        </VBox>
+                     </HBox>
+                  </children>
+               </VBox>
+               
+               <!-- Floor Preference Slide -->
+               <VBox fx:id="floorPreferenceSlide" alignment="CENTER" styleClass="slide, floor-slide">
+                  <children>
+                     <VBox alignment="CENTER_LEFT" spacing="10.0" styleClass="question-container">
+                        <children>
+                           <Label styleClass="question-label" text="Floor Preference">
+                              <font>
+                                 <Font name="System Bold" size="24.0" />
+                              </font>
+                           </Label>
+                           <Label styleClass="question-description" text="Do you have a preference for which floor your room is on? This can affect noise, accessibility, and views." wrapText="true">
+                              <font>
+                                 <Font size="14.0" />
+                              </font>
+                           </Label>
+                        </children>
+                     </VBox>
+                     <HBox alignment="CENTER" spacing="20.0">
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="⬇️" />
+                              <RadioButton fx:id="floorLower" mnemonicParsing="false" styleClass="option-radio" text="Lower floor" toggleGroup="$floorGroup" />
+                              <Label styleClass="option-description" text="Easier access, potentially noisier" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="↔️" />
+                              <RadioButton fx:id="floorMiddle" mnemonicParsing="false" styleClass="option-radio" text="Middle floor" toggleGroup="$floorGroup" />
+                              <Label styleClass="option-description" text="Balance of access and quiet" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="⬆️" />
+                              <RadioButton fx:id="floorUpper" mnemonicParsing="false" styleClass="option-radio" text="Upper floor" toggleGroup="$floorGroup" />
+                              <Label styleClass="option-description" text="Quieter, better views, more stairs" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="option-box">
+                           <children>
+                              <Label styleClass="option-emoji" text="🏢" />
+                              <RadioButton fx:id="floorAny" mnemonicParsing="false" styleClass="option-radio" text="No preference" toggleGroup="$floorGroup" />
+                              <Label styleClass="option-description" text="Any floor is fine" />
+                           </children>
+                        </VBox>
+                     </HBox>
+                  </children>
+               </VBox>
+            </StackPane>
+            
+            <!-- Slide Indicators -->
+            <HBox fx:id="indicatorContainer" alignment="CENTER" spacing="10.0" styleClass="indicator-container" />
+            
+            <!-- Navigation Buttons -->
+            <HBox alignment="CENTER" spacing="20.0" styleClass="navigation-buttons">
+               <children>
+                  <Button fx:id="prevButton" mnemonicParsing="false" styleClass="nav-button, back-button" text="Previous" />
+                  <Button fx:id="nextButton" mnemonicParsing="false" styleClass="nav-button, next-button" text="Next" />
+                  <Button fx:id="finishButton" mnemonicParsing="false" styleClass="nav-button, finish-button" text="Finish" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

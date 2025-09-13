@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.dormland.controller.DashboardController" spacing="20">
+    <!-- Welcome Card -->
+    <VBox styleClass="card">
+        <Label text="Welcome back," styleClass="header-label"/>
+        <Label fx:id="userNameLabel" styleClass="subheader-label"/>
+    </VBox>
+
+    <HBox spacing="20">
+        <!-- Room Info Card -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS">
+            <Label text="Your Room" styleClass="header-label"/>
+            <VBox spacing="10">
+                <Label fx:id="roomLabel" styleClass="subheader-label"/>
+                <Label fx:id="buildingLabel" styleClass="subheader-label"/>
+            </VBox>
+        </VBox>
+
+        <!-- Quick Actions Card -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS">
+            <Label text="Quick Actions" styleClass="header-label"/>            <VBox spacing="10" styleClass="quick-actions">
+                <Button fx:id="maintenanceBtn" text="Request Maintenance" styleClass="button-primary"/>
+                <Button fx:id="facilityBtn" text="Book Facility" styleClass="button-primary"/>
+            </VBox>
+        </VBox>    </HBox>
+</VBox>
