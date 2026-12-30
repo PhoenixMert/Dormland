@@ -71,21 +71,18 @@
         <version>${javafx.version}</version>
     </dependency>
 
-    <!-- Added PostgreSQL JDBC Driver -->
-    <dependency>
-        <groupId>org.postgresql</groupId>
-        <artifactId>postgresql</artifactId>
-        <version>42.7.3</version> <!-- Use a recent version -->
-    </dependency>
-
-    <!-- Added Jackson for JSON parsing -->
     <dependency>
         <groupId>com.fasterxml.jackson.core</groupId>
         <artifactId>jackson-databind</artifactId>
         <version>2.15.2</version>
     </dependency>
-    
-    <!-- Platform-specific dependencies removed as they may be causing conflicts -->
+
+    <dependency>
+        <groupId>org.junit.jupiter</groupId>
+        <artifactId>junit-jupiter</artifactId>
+        <version>5.10.2</version>
+        <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <build>
@@ -123,30 +120,13 @@
         </configuration>
       </plugin>
 
-      <!-- Assembly plugin to create a runnable JAR with dependencies -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-assembly-plugin</artifactId>
-        <version>3.3.0</version>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.2.5</version>
         <configuration>
-          <descriptorRefs>
-            <descriptorRef>jar-with-dependencies</descriptorRef>
-          </descriptorRefs>
-          <archive>
-            <manifest>
-              <mainClass>com.dormland.MainApp</mainClass>
-            </manifest>
-          </archive>
+          <useModulePath>false</useModulePath>
         </configuration>
-        <executions>
-          <execution>
-            <id>make-assembly</id>
-            <phase>package</phase>
-            <goals>
-              <goal>single</goal>
-            </goals>
-          </execution>
-        </executions>
       </plugin>
     </plugins>
   </build>
