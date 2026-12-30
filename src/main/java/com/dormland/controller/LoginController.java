@@ -3,6 +3,7 @@ package com.dormland.controller;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import com.dormland.config.AppConfig;
 import com.dormland.model.Session;
 import com.dormland.model.Student;
 import com.dormland.service.AuthService;
@@ -95,7 +96,7 @@ public class LoginController {
 
         if (isAdminLogin) {
             // Admin Login Logic
-            if (email.endsWith("@staff.bilkent.edu.tr") && password.equals("1234")) {
+            if (email.endsWith("@staff.bilkent.edu.tr") && AppConfig.isStaffPassword(password)) {
                 LOGGER.info("Admin login successful for: " + email);
                 Session.getInstance().login(email, "admin");
                 loginButton.setDisable(false); // Re-enable button before navigation

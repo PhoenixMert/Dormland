@@ -7,6 +7,7 @@ import java.net.http.HttpResponse;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import com.dormland.config.AppConfig;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -17,16 +18,8 @@ public class AuthService {
 
     private static final Logger LOGGER = Logger.getLogger(AuthService.class.getName());
 
-    // Updated Supabase URL and anon key with correct credentials
-    private static final String SUPABASE_URL = "https://eyjhegleboldaosulepc.supabase.co";
-    private static final String ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV5amhlZ2xlYm9sZGFvc3VsZXBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDYzNzEyMTQsImV4cCI6MjA2MTk0NzIxNH0.8c85y30tXOl-Q_KfqETVwoSUnSxzKVDIb9rp6HLatOs";
-
-    // Some debug info to help troubleshoot
-    static {
-        LOGGER.info("Initializing AuthService with URL: " + SUPABASE_URL);
-        // Don't log the full key for security reasons
-        LOGGER.info("Using API key starting with: " + (ANON_KEY.length() > 10 ? ANON_KEY.substring(0, 10) + "..." : "invalid key"));
-    }
+    private static final String SUPABASE_URL = AppConfig.SUPABASE_URL;
+    private static final String ANON_KEY = AppConfig.SUPABASE_ANON_KEY;
 
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private static final HttpClient CLIENT = HttpClient.newHttpClient();

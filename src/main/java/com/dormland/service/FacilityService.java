@@ -10,6 +10,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import com.dormland.config.AppConfig;
 import com.dormland.model.Facility;
 import com.dormland.model.Reservation;
 import com.dormland.model.Student;
@@ -24,8 +25,8 @@ public class FacilityService implements Reservable {
     private static final Logger LOGGER = Logger.getLogger(FacilityService.class.getName());
     private static FacilityService instance;
     private final DatabaseService dbService;
-    private static final String SUPABASE_URL = "https://eyjhegleboldaosulepc.supabase.co";
-    private static final String SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV5amhlZ2xlYm9sZGFvc3VsZXBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDYzNzEyMTQsImV4cCI6MjA2MTk0NzIxNH0.8c85y30tXOl-Q_KfqETVwoSUnSxzKVDIb9rp6HLatOs";
+    private static final String SUPABASE_URL = AppConfig.SUPABASE_URL;
+    private static final String SUPABASE_KEY = AppConfig.SUPABASE_ANON_KEY;
     private final HttpClient httpClient;
     private final ObjectMapper objectMapper;
 
