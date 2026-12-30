@@ -1515,7 +1515,7 @@ public class ProfileController {
                                     // First, check if we can extract Bilkent ID from a Bilkent email format
                                     String email = currentStudent.getEmail();
                                     if (email.matches("\\d+@.*\\.bilkent\\.edu\\.tr")) {
-                                        // Extract ID from email like "22402346@ug.bilkent.edu.tr"
+                                        // Extract ID from email like "12345678@ug.bilkent.edu.tr"
                                         String extractedBilkentId = email.substring(0, email.indexOf('@'));
                                         currentStudent.setBilkentId(extractedBilkentId);
                                         LOGGER.info("Extracted Bilkent ID from email: " + extractedBilkentId);

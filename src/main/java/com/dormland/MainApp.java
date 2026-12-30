@@ -84,7 +84,7 @@ public class MainApp extends Application {
                         if (facilities == null || facilities.isEmpty()) {
                             LOGGER.info("Connection successful but no facilities found in database");
                         } else {
-                            LOGGER.info("✅ Supabase connection successful! Found " + facilities.size() + " facilities:");
+                            LOGGER.info("Supabase connection successful! Found " + facilities.size() + " facilities:");
                             for (Facility facility : facilities) {
                                 LOGGER.info(String.format("Facility: %s, Type: %s, Location: %s", 
                                     facility.getName(), facility.getType(), facility.getLocation()));
@@ -92,13 +92,13 @@ public class MainApp extends Application {
                         }
                     })
                     .exceptionally(ex -> {
-                        LOGGER.log(Level.SEVERE, "❌ Supabase connection test failed", ex);
+                        LOGGER.log(Level.SEVERE, "Supabase connection test failed", ex);
                         Platform.runLater(() -> {
                             javafx.scene.control.Alert alert = new javafx.scene.control.Alert(
                                 javafx.scene.control.Alert.AlertType.ERROR);
                             alert.setTitle("Database Connection Error");
                             alert.setHeaderText("Failed to connect to Supabase");
-                            alert.setContentText("Please check your connection details in DatabaseService.java\n" + 
+                            alert.setContentText("Check the SUPABASE_URL and SUPABASE_ANON_KEY environment variables.\n" + 
                                                 "Error: " + ex.getMessage());
                             alert.showAndWait();
                         });
@@ -170,7 +170,7 @@ public class MainApp extends Application {
         }
         
         // If all attempts failed
-        System.err.println("❌ Could not find resource: " + normalizedPath);
+        System.err.println("Could not find resource: " + normalizedPath);
         return null;
     }
 
