@@ -6,6 +6,14 @@ A desktop app for running a university dormitory. Students pick a room, book sha
 
 We built it as a team of four for CS102 (Algorithms and Programming II) at Bilkent University in spring 2025.
 
+![Student dashboard](docs/dashboard.png)
+
+| Choosing a building | Staff view of maintenance requests |
+|---|---|
+| ![Room selection](docs/rooms.png) | ![Maintenance requests](docs/admin-maintenance.png) |
+
+<sub>Screenshots use sample data.</sub>
+
 ## What it does
 
 **Students**
