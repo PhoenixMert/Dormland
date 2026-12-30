@@ -30,7 +30,7 @@ database/
 
 ### 3. Not in this repository
 
-These were created directly in the Supabase dashboard during the course and have no script yet:
+These were created directly in the Supabase dashboard during the course. That project has since been deleted, so their exact definitions are lost. `demo/server.py` shows the columns and calls the app relies on.
 
 - Tables: `students`, `student_preferences`, `reservations`
 - Functions: `create_reservation`, `cancel_reservation`, `get_available_time_slots`
