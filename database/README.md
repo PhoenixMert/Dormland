@@ -18,24 +18,22 @@ database/
 - Database admin access
 - SQL client (pgAdmin, DBeaver, or psql)
 
-### 2. Schema Creation (Execute in Order)
+### 2. Run the scripts in this order
 
-Run these scripts in the following order to create the database schema:
+1. `data/rearrange_buildings.sql` - creates `buildings` and `facilities` and fills them. It clears both tables first.
+2. `schema/create_rooms_table.sql` - creates `rooms` and fills it for the five buildings
+3. `schema/create_maintenance_table.sql` - creates `maintenance_requests`. It needs a `students` table.
+4. `schema/create_facility_time_slots.sql` - creates `facility_time_slots`
+5. `schema/add_room_columns.sql` - adds room columns to `students`
 
-1. **create_rooms_table.sql** - Creates the main rooms and buildings tables
-2. **create_maintenance_table.sql** - Creates maintenance request tracking tables
-3. **create_facility_time_slots.sql** - Creates facility reservation system tables
-4. **add_room_columns.sql** - Adds additional columns to existing tables
+`data/insert_dorms_facilities.sql` is an alternative seed for step 1 with generated IDs. Do not run both.
 
-### 3. Sample Data Insertion
+### 3. Not in this repository
 
-After creating the schema, populate the database with sample data:
+These were created directly in the Supabase dashboard during the course and have no script yet:
 
-1. **insert_dorms_facilities.sql** - Inserts dormitory buildings and facilities
-2. **sample_facilities.sql** - Adds sample facility data
-3. **src/main/resources/db/insert_facilities.sql** - Additional facility data
-4. **rearrange_buildings.sql** - Reorganizes building data (if needed)
-5. **update_facilities.sql** - Updates facility information
+- Tables: `students`, `student_preferences`, `reservations`
+- Functions: `create_reservation`, `cancel_reservation`, `get_available_time_slots`
 
 ## Database Schema Overview
 
@@ -81,14 +79,11 @@ After creating the schema, populate the database with sample data:
 ## Configuration
 
 ### Database Connection
-Update your application configuration with your database credentials:
 
-```properties
-# Example configuration (do not commit real credentials)
-db.url=jdbc:postgresql://your-host:5432/your-database
-db.username=your-username
-db.password=your-password
-```
+The application talks to Supabase over its REST API. Set `SUPABASE_URL` and
+`SUPABASE_ANON_KEY` as environment variables; see `.env.example` in the
+repository root. Never put the database password or the service role key in
+the client.
 
 ### Supabase Setup
 If using Supabase:

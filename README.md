@@ -1,184 +1,72 @@
-# 🏠 DormLand - University Dormitory Management System
+# DormLand
 
-**DormLand** is a comprehensive desktop dormitory management system built with JavaFX and PostgreSQL. This application was developed as a second-semester project at Bilkent University, providing a complete solution for managing student accommodations, maintenance requests, facility reservations, and inter-student communication.
+[![CI](https://github.com/PhoenixMert/Dormland/actions/workflows/ci.yml/badge.svg)](https://github.com/PhoenixMert/Dormland/actions/workflows/ci.yml)
 
-## 🎯 Project Overview
+A desktop app for running a university dormitory. Students pick a room, book shared facilities and report things that are broken; staff see the requests and residents in their own dashboard.
 
-DormLand streamlines dormitory operations with three distinct user roles, each with tailored interfaces and functionalities. The system implements intelligent room matching based on student preferences, comprehensive maintenance tracking, and facility booking capabilities.
+We built it as a team of four for CS102 (Algorithms and Programming II) at Bilkent University in spring 2025.
 
-## ✨ Features
+## What it does
 
-### 👨‍🎓 Student Portal
-- **Account Management**: Secure signup/login with university email validation
-- **Preference-Based Room Selection**: Set personal preferences for lifestyle, study habits, sleep schedule, and social preferences
-- **Smart Room Matching**: Algorithm matches students with compatible roommates based on preferences
-- **Room Browsing**: View available rooms across different dormitory buildings with detailed information
-- **Maintenance Requests**: Submit and track maintenance requests with status updates
-- **Facility Reservations**: Book common areas like study rooms, gyms, and recreational facilities
-- **Messaging System**: Communicate with roommates and dorm community
-- **Profile Management**: Update personal information and preferences
+**Students**
+- Sign up and log in with an email address
+- Fill in a lifestyle profile: study habits, sleep schedule, cleanliness, guests and more
+- Browse rooms by building and choose one
+- Reserve study rooms and other facilities by time slot
+- Send maintenance requests and follow their status
 
-### 👷‍♂️ Staff Interface
-- **Maintenance Management**: View, assign, and update maintenance request statuses
-- **Resident Overview**: Access resident information and room assignments
-- **Request Tracking**: Add notes and updates to maintenance requests
-- **Status Management**: Update request progress from open to completed
+**Staff**
+- Review and update maintenance requests
+- Look up residents and their rooms
+- See an overview of the dormitory on a dashboard
 
-### 👨‍💼 Admin Dashboard
-- **Comprehensive Resident Management**: View all students with detailed information
-- **Advanced Maintenance Oversight**: Complete maintenance request management with filtering
-- **System Administration**: Manage dormitory settings and configurations
-- **Facility Management**: Oversee facility usage and reservations
-- **Messaging Oversight**: Monitor communication within the dormitory system
+## Built with
 
-## 🛠 Tech Stack
+Java 17, JavaFX 21 (FXML + CSS), Supabase (PostgreSQL, Auth, REST API), Jackson, Maven, JUnit 5
 
-- **Frontend**: JavaFX 21 with FXML for modern, responsive UI
-- **Backend**: Java 17 with Maven for dependency management
-- **Database**: PostgreSQL (hosted on Supabase) with Row Level Security (RLS)
-- **Architecture**: MVC pattern with separation of concerns
-- **Build Tool**: Maven 3.x
-- **Styling**: CSS for custom UI theming
+## Running it
 
-## 📋 Prerequisites
+You need JDK 17+, Maven and a [Supabase](https://supabase.com) project.
 
-- **Java Development Kit (JDK) 17** or higher
-- **Maven 3.6+** for dependency management and building
-- **PostgreSQL Database** (Supabase recommended for cloud hosting)
-- **Internet connection** for database connectivity
+1. Set up the database as described in [`database/README.md`](database/README.md).
+2. Set the environment variables listed in [`.env.example`](.env.example):
 
-## 🚀 Installation & Setup
-
-### 1. Clone the Repository
-```bash
-git clone https://github.com/yourusername/dormland.git
-cd dormland
-```
-
-### 2. Database Setup
-1. Create a PostgreSQL database (or use Supabase)
-2. Run the SQL scripts in the following order:
    ```bash
-   # Navigate to the project directory
-   # Execute SQL scripts in your database:
-   # - create_rooms_table.sql
-   # - create_maintenance_table.sql
-   # - create_facility_time_slots.sql
-   # - insert_dorms_facilities.sql
-   # - src/main/resources/db/insert_facilities.sql
+   export SUPABASE_URL=https://your-project.supabase.co
+   export SUPABASE_ANON_KEY=your-anon-key
+   export DORMLAND_STAFF_PASSWORD=choose-one
    ```
 
-### 3. Build the Application
-```bash
-mvn clean compile
-```
+3. Start the app:
 
-### 4. Run the Application
-```bash
-# Option 1: Using Maven
-mvn javafx:run
+   ```bash
+   mvn javafx:run
+   ```
 
-# Option 2: Build and run JAR (after mvn clean package)
-java -jar target/dormland-app-1.0-SNAPSHOT-jar-with-dependencies.jar
-```
+Run the tests with `mvn test`.
 
-## 🔑 Default Test Accounts
-
-| Role    | Email/Username | Password |
-|---------|---------------|----------|
-| **Student** | `demiralp.demir@ug.bilkent.edu.tr` | `0987654321` |
-| **Staff** | Any email ending with `@staff.bilkent.edu.tr` | `1234` |
-| **Admin** | Use staff credentials with admin privileges | - |
-
-## 🏗 Project Structure
+## How the code is organised
 
 ```
-dormland/
-├── src/main/java/com/dormland/
-│   ├── MainApp.java              # Application entry point
-│   ├── controller/               # JavaFX controllers
-│   ├── model/                    # Data models and entities
-│   └── service/                  # Business logic and database services
-├── src/main/resources/
-│   ├── fxml/                     # JavaFX FXML layouts
-│   ├── styles/                   # CSS stylesheets
-│   ├── images/                   # Application icons and images
-│   └── db/                       # Database scripts
-├── SQL files/                    # Database schema and data scripts
-└── pom.xml                       # Maven configuration
+src/main/java/com/dormland/
+  controller/   one controller per screen
+  model/        Student, Room, Preferences, Reservation, ...
+  service/      calls to the Supabase REST and Auth APIs
+  config/       settings read from environment variables
+src/main/resources/
+  fxml/         screen layouts
+  styles/       stylesheets
+database/       schema and seed scripts
 ```
 
-## 🎨 Application Screenshots
+`Preferences.calculateCompatibilityScore` compares two lifestyle profiles and returns a score from 0 to 100. Sleep schedule and study habits weigh the most, and questions either person left blank are ignored.
 
-*[Screenshots would be added here showcasing different interfaces]*
+## Known limits
 
-## 🔧 Key Components
+- The database scripts are incomplete: `students`, `student_preferences`, `reservations` and three functions were created in the Supabase dashboard. See [`database/README.md`](database/README.md).
+- This was a course project and is not hardened for real use. Staff login is a shared password checked in the client.
+- The compatibility score is calculated in the model but is not shown on the room screen yet.
 
-### Smart Room Matching Algorithm
-The system implements an intelligent matching algorithm that considers:
-- Study habits (quiet vs. collaborative)
-- Sleep schedules (early bird vs. night owl)
-- Social preferences (social vs. private)
-- Cleanliness standards
-- Lifestyle choices (smoking, alcohol, music preferences)
+## License
 
-### Maintenance Request System
-- Real-time status tracking
-- Priority-based assignment
-- Staff workflow management
-- Automated notifications
-
-### Facility Reservation System
-- Time slot-based booking
-- Conflict prevention
-- Capacity management
-- Booking history tracking
-
-## 🤝 Contributing
-
-This project was developed as an academic exercise. If you'd like to contribute or use it as a reference:
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
-
-## 📝 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-## 👨‍💻 Developer
-
-**Tuğrul Mert**  
-Computer Science Student, Bilkent University  
-*Second Semester, First Year Project*
-
-## 🎓 Academic Context
-
-This project was developed during the second semester of the first year in the Computer Science program at Bilkent University. It demonstrates:
-- Object-oriented programming principles
-- GUI development with JavaFX
-- Database design and integration
-- Software architecture patterns
-- User experience design
-
-## 📞 Support
-
-For questions about this project or academic inquiries, please open an issue in the GitHub repository.
-
-
-## Project Structure
-
-```
-DormLand/                         # JavaFX application sources
-  src/main/java/com/dormland      # Controllers, models, services
-  src/main/resources/fxml         # UI layouts
-  src/main/resources/db           # SQL seed scripts
-  src/main/resources/styles       # CSS styles
-
-*.sql                             # Database schema & migration scripts
-pom.xml                           # Maven build configuration
-```
-
-
-
+[MIT](LICENSE)
